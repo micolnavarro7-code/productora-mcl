@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <circle cx="50" cy="50" r="49" fill="#000000"/>
+  <circle cx="50" cy="50" r="47" fill="none" stroke="#DF990F" stroke-width="3"/>
+  <!-- claqueta -->
+  <rect x="30" y="20" width="40" height="7" rx="1" fill="#fff"/>
+  <polygon points="30,20 38,21 34,27 30,26" fill="#DF990F"/>
+  <polygon points="42,21 50,22 46,27 42,26" fill="#C6271A"/>
+  <polygon points="54,22 62,23 58,27 54,27" fill="#DF990F"/>
+  <!-- MCL -->
+  <text x="50" y="62" text-anchor="middle" font-family="Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif" font-size="30" fill="#ffffff">M<tspan fill="#DF990F">C</tspan>L</text>
+  <!-- tumbona -->
+  <g stroke="#C6271A" stroke-width="3" fill="none" stroke-linecap="round">
+    <line x1="38" y1="78" x2="48" y2="70"/>
+    <line x1="38" y1="78" x2="62" y2="78"/>
+  </g>
+</svg>

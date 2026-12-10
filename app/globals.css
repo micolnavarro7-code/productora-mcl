@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+/* ============================================================
+   MISTER CHAISE LONGUE — Sistema de diseño
+   Paleta exacta: negro #000, blanco #fff, mostaza #DF990F, rojo #C6271A
+   Modo oscuro. Titulares Bebas Neue, texto Inter.
+   ============================================================ */
+
+/* Paleta en @theme (no inline) para que las variables sean
+   sobreescribibles por banda (ver .band-light). */
+@theme {
+  --color-negro: #000000;
+  --color-blanco: #ffffff;
+  --color-mostaza: #df990f;
+  --color-mostaza-bright: #f2ac2b;
+  --color-rojo: #c6271a;
+  --color-rojo-bright: #e23b2d;
+  --color-humo: #0b0b0b;      /* paneles ligeramente despegados del negro */
+  --color-ceniza: #141414;    /* tarjetas */
+  --color-borde: #262626;     /* bordes sutiles */
+  --color-gris: #a3a3a3;      /* texto secundario sobre negro */
+
+  --font-display: var(--font-bebas), "Oswald", Impact, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+}
+
+* {
+  border-color: var(--color-borde);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #000;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-mostaza);
+  color: #000;
+}
+
+/* Scrollbar en tono de marca */
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-mostaza); }
+
+/* ---- Bandas claras intercaladas (secciones blancas) ----
+   Reasigna las variables de marca dentro de la sección: el texto
+   "blanco", el gris secundario y las superficies/bordes pasan a tonos
+   claros automáticamente. Mostaza y rojo (acentos) NO cambian, así que
+   siguen destacando sobre el blanco. Cabecera y pie permanecen negros. */
+.band-light {
+  background: #ffffff;
+  --color-blanco: #161616; /* titulares y texto principal → casi negro */
+  --color-gris: #5a5a5a; /* texto secundario legible sobre blanco */
+  --color-ceniza: #f2efe8; /* tarjetas */
+  --color-humo: #f7f5f0; /* paneles */
+  --color-borde: #e4ded2; /* bordes sutiles */
+}
+.band-light ::selection {
+  background: var(--color-mostaza);
+  color: #000;
+}
+
+/* ---- Utilidades tipográficas ---- */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+  font-weight: 400;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+/* ---- Trazo de pincel mostaza bajo titulares (inspirado en el logo) ---- */
+.brush {
+  position: relative;
+  display: inline-block;
+}
+.brush::after {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: 0.02em;
+  height: 0.28em;
+  background: var(--color-mostaza);
+  /* borde irregular tipo pincelada */
+  clip-path: polygon(
+    0% 45%, 4% 30%, 10% 55%, 18% 25%, 27% 60%, 36% 35%,
+    46% 58%, 56% 32%, 66% 60%, 76% 34%, 85% 58%, 93% 36%,
+    100% 52%, 100% 100%, 0% 100%
+  );
+  opacity: 0.9;
+  z-index: -1;
+}
+
+/* ---- Separador de rayas diagonales rojo/mostaza (claqueta) ---- */
+.claqueta {
+  height: 10px;
+  width: 100%;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-mostaza) 0,
+    var(--color-mostaza) 18px,
+    #000 18px,
+    #000 36px,
+    var(--color-rojo) 36px,
+    var(--color-rojo) 54px,
+    #000 54px,
+    #000 72px
+  );
+  background-size: 102px 100%;
+}
+
+/* ---- Revelado al hacer scroll (animaciones sutiles) ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* Grano/viñeta sutil para los héroes a sangre */
+.vignette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    120% 90% at 50% 10%,
+    transparent 40%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
+/* Texto legal / artículos */
+.legal-prose h2 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 1.6rem;
+  color: #fff;
+  margin-top: 1.5rem;
+}
+.legal-prose h3 {
+  color: var(--color-mostaza);
+  font-weight: 600;
+  margin-top: 1rem;
+}
+.legal-prose a {
+  color: var(--color-mostaza);
+  text-decoration: underline;
+}
+.legal-prose strong {
+  color: #fff;
+}
+.legal-prose ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+/* Contenedor de página */
+.wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .wrap { padding-inline: 2rem; }
+}
