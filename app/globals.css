@@ -143,6 +143,22 @@ body {
   background-size: 102px 100%;
 }
 
+/* ---- Tira de fotos animada (carrusel infinito) ---- */
+@keyframes mcl-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: mcl-marquee 40s linear infinite;
+}
+/* Se pausa al pasar el ratón para poder pulsar una foto */
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
 /* ---- Revelado al hacer scroll (animaciones sutiles) ---- */
 .reveal {
   opacity: 0;

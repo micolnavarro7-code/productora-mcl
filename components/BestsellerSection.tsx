@@ -1,6 +1,6 @@
 import { Button, Claqueta, Tag } from "@/components/ui";
 import Reveal from "@/components/Reveal";
-import Gallery from "@/components/Gallery";
+import PhotoMarquee from "@/components/PhotoMarquee";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import { bestseller } from "@/data/content";
 
@@ -116,7 +116,7 @@ export default function BestsellerSection() {
               </h3>
             </Reveal>
             <Reveal delay={80}>
-              <Gallery fotos={b.galeria} titulo={b.titulo} />
+              <PhotoMarquee fotos={b.galeria} titulo={b.titulo} />
             </Reveal>
           </div>
         )}
