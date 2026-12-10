@@ -263,8 +263,7 @@ export const bestseller: Bestseller = {
   kicker: "La obra del año",
   titulo: "Bestseller",
   subtitulo: "La obra que Lorca nunca escribió",
-  // Sube el cartel vertical a /public/bestseller/ y pon la ruta aquí:
-  // poster: "/bestseller/poster.jpg",
+  poster: "/bestseller/poster.jpg",
   genero: "Comedia teatral · con Nacho Guerreros",
   descripcion:
     "Una comedia teatral protagonizada por Nacho Guerreros, escrita por Ozkar Galán y dirigida por Gabriel Olivares.\n\nLa historia sigue a Paco (Nacho Guerreros), un escritor poco visible en redes cuya última novela pasa sin pena ni gloria. Su mujer, Begoña, contrata a María, una community manager sin escrúpulos que intenta viralizarlo a toda costa, convirtiendo su libro en un fenómeno sobre Federico García Lorca que él jamás escribió.",
