@@ -34,7 +34,12 @@ export default function BestsellerSection() {
             <h2 className="font-display text-5xl leading-[0.9] text-blanco sm:text-6xl md:text-7xl">
               {b.titulo}
             </h2>
-            <p className="mt-3 text-sm uppercase tracking-widest text-mostaza">
+            {b.subtitulo && (
+              <p className="mt-2 font-display text-2xl leading-tight text-mostaza sm:text-3xl">
+                {b.subtitulo}
+              </p>
+            )}
+            <p className="mt-3 text-sm uppercase tracking-widest text-gris">
               {b.genero}
             </p>
           </Reveal>
@@ -73,6 +78,34 @@ export default function BestsellerSection() {
             </Reveal>
           )}
         </div>
+
+        {/* Ficha de reparto / equipo */}
+        {b.ficha && b.ficha.length > 0 && (
+          <Reveal>
+            <dl className="mt-10 grid gap-x-10 gap-y-3 border-t border-borde pt-8 sm:grid-cols-2">
+              {b.ficha.map((f, i) => (
+                <div
+                  key={i}
+                  className="flex flex-col border-b border-borde pb-3 sm:flex-row sm:gap-4"
+                >
+                  <dt className="w-28 shrink-0 text-sm uppercase tracking-wider text-mostaza">
+                    {f.rol}
+                  </dt>
+                  <dd className="text-blanco">{f.nombre}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+        )}
+
+        {/* Nota (fechas / libro) */}
+        {b.nota && (
+          <Reveal>
+            <p className="mt-8 rounded-xl border border-borde bg-ceniza p-5 text-sm leading-relaxed text-gris">
+              {b.nota}
+            </p>
+          </Reveal>
+        )}
 
         {/* Galería de fotos */}
         {b.galeria.length > 0 && (

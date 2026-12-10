@@ -97,11 +97,17 @@ export interface Bestseller {
   /** Etiqueta superior, p.ej. "La obra del año" */
   kicker: string;
   titulo: string;
+  /** Subtítulo de la obra, p.ej. "La obra que Lorca nunca escribió". */
+  subtitulo?: string;
   genero: string;
   /** Descripción (editable). Admite varios párrafos separándolos con "\n\n". */
   descripcion: string;
   /** Datos de apoyo opcionales, p.ej. "+200 funciones", "Premio Max". */
   logros?: string[];
+  /** Ficha de reparto / autoría / producción (rol → nombres). */
+  ficha?: { rol: string; nombre: string }[];
+  /** Nota final opcional (fechas de gira, edición en libro, etc.). */
+  nota?: string;
   /** Rutas reales de las fotos en /public (sube las fotos y pon la ruta). */
   galeria: string[];
   /** Vídeos de YouTube (tráiler, montaje, etc.). */
@@ -254,14 +260,30 @@ export const proyectos: Proyecto[] = [
 export const bestseller: Bestseller = {
   kicker: "La obra del año",
   titulo: "Bestseller",
-  genero: "Teatro", // PLACEHOLDER — p.ej. "Comedia · 90 min"
+  subtitulo: "La obra que Lorca nunca escribió",
+  genero: "Comedia teatral · con Nacho Guerreros",
   descripcion:
-    "PLACEHOLDER — sustituir por el texto real. Nuestro mayor éxito de taquilla: ha llenado teatros por toda España temporada tras temporada y ha conquistado a público y crítica.\n\nAquí van unas líneas más sobre por qué es la obra más vista de la compañía: números de gira, premios, o lo que queráis destacar.",
+    "Una comedia teatral protagonizada por Nacho Guerreros, escrita por Ozkar Galán y dirigida por Gabriel Olivares.\n\nLa historia sigue a Paco (Nacho Guerreros), un escritor poco visible en redes cuya última novela pasa sin pena ni gloria. Su mujer, Begoña, contrata a María, una community manager sin escrúpulos que intenta viralizarlo a toda costa, convirtiendo su libro en un fenómeno sobre Federico García Lorca que él jamás escribió.",
   logros: [
-    "+200 funciones",
-    "Gira por toda España",
-    "Crítica unánime",
+    "Nacho Guerreros",
+    "Texto · Ozkar Galán",
+    "Dir. · Gabriel Olivares",
   ],
+  ficha: [
+    {
+      rol: "Reparto",
+      nombre:
+        "Nacho Guerreros (Paco), Ana Arias (María), Rebeca Sala (Begoña) y Andrea Alvarado (Kiara)",
+    },
+    { rol: "Autoría", nombre: "Ozkar Galán" },
+    { rol: "Dirección", nombre: "Gabriel Olivares" },
+    {
+      rol: "Producción",
+      nombre: "Horma Creativa · Mister Chaise Longue · Vania Produccions",
+    },
+  ],
+  nota:
+    "En gira por escenarios españoles, con funciones en diciembre de 2026 (Teatro Molina, 11 de diciembre; Huércal-Overa). El texto está publicado en libro por Lastura Ediciones.",
   // Fotos reales en /public/bestseller (sustituye o añade las que quieras).
   galeria: [
     "/bestseller/foto-01.jpg",
