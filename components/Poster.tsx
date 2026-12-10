@@ -37,7 +37,12 @@ export default function Poster({
         ? "aspect-square"
         : "aspect-[2/3]";
 
-  if (src && !src.includes("PLACEHOLDER")) {
+  // Solo se trata como imagen real si `src` es una ruta (empieza por "/" o
+  // "http"). Así las etiquetas de texto (p.ej. "Retrato 1", "Escena playa")
+  // se muestran como cartel-placeholder y basta con poner una ruta real
+  // ("/equipo/ana.jpg", "/bestseller/foto-01.jpg") para mostrar la foto.
+  const esRuta = !!src && (src.startsWith("/") || src.startsWith("http"));
+  if (esRuta) {
     return (
       <div className={`relative overflow-hidden ${ratioClass} ${className}`}>
         <Image

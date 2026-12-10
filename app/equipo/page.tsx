@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Claqueta, Section, SectionTitle } from "@/components/ui";
 import Reveal from "@/components/Reveal";
 import Poster from "@/components/Poster";
-import { equipo, textoProductora } from "@/data/content";
+import Gallery from "@/components/Gallery";
+import { equipo, equipoGaleria, textoProductora } from "@/data/content";
 
 export const metadata: Metadata = {
   title: "Equipo · Quiénes somos",
@@ -63,6 +64,28 @@ export default function EquipoPage() {
           ))}
         </div>
       </Section>
+
+      {equipoGaleria.length > 0 && (
+        <>
+          <Claqueta />
+          <Section>
+            <Reveal>
+              <SectionTitle kicker="Entre bastidores" highlight="bastidores">
+                Entre
+              </SectionTitle>
+              <p className="mt-6 max-w-prose text-lg leading-relaxed text-gris">
+                Ensayos, rodajes, giras y vida de compañía. Pulsa una foto para
+                ampliarla.
+              </p>
+            </Reveal>
+            <div className="mt-10">
+              <Reveal delay={80}>
+                <Gallery fotos={equipoGaleria} titulo="Mister Chaise Longue" />
+              </Reveal>
+            </div>
+          </Section>
+        </>
+      )}
     </>
   );
 }

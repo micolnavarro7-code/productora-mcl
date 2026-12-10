@@ -81,7 +81,33 @@ export interface MiembroEquipo {
   nombre: string;
   rol: string;
   bio: string;
+  /** Ruta de la foto en /public (p.ej. "/equipo/ana.jpg").
+   *  Si se deja un texto normal o vacío, se muestra un retrato-placeholder. */
   foto?: string;
+}
+
+export interface VideoDestacado {
+  /** ID de YouTube (lo que va después de `v=` en la URL) */
+  youtubeId: string;
+  titulo: string;
+}
+
+/** Obra "bestseller" destacada en la portada: galería de fotos + vídeos. */
+export interface Bestseller {
+  /** Etiqueta superior, p.ej. "La obra del año" */
+  kicker: string;
+  titulo: string;
+  genero: string;
+  /** Descripción (editable). Admite varios párrafos separándolos con "\n\n". */
+  descripcion: string;
+  /** Datos de apoyo opcionales, p.ej. "+200 funciones", "Premio Max". */
+  logros?: string[];
+  /** Rutas reales de las fotos en /public (sube las fotos y pon la ruta). */
+  galeria: string[];
+  /** Vídeos de YouTube (tráiler, montaje, etc.). */
+  videos: VideoDestacado[];
+  /** Slug del proyecto relacionado para enlazar a su ficha (opcional). */
+  proyectoSlug?: string;
 }
 
 /* ------------------------------------------------------------------ */
@@ -218,6 +244,48 @@ export const proyectos: Proyecto[] = [
     ],
   },
 ];
+
+/* ------------------------------------------------------------------ */
+/*  BESTSELLER — OBRA DESTACADA EN PORTADA                             */
+/*  Galería de fotos reales + vídeos. Para cambiar la obra destacada,  */
+/*  edita este objeto: título, descripción, fotos (ya subidas a        */
+/*  /public/bestseller) y los IDs de YouTube de los vídeos.            */
+/* ------------------------------------------------------------------ */
+export const bestseller: Bestseller = {
+  kicker: "La obra del año",
+  titulo: "El Diván de los Lunes",
+  genero: "Comedia · 90 min · Nacho Guerreros",
+  descripcion:
+    "PLACEHOLDER — sustituir por el texto real. Nuestro mayor éxito de taquilla: una comedia que ha llenado teatros por toda España temporada tras temporada. Una historia tierna y gamberra sobre el miedo a cambiar que ha conquistado a público y crítica.\n\nAquí van unas líneas más sobre por qué es la obra más vista de la compañía: números de gira, premios, o lo que queráis destacar.",
+  logros: [
+    "+200 funciones",
+    "Gira por toda España",
+    "Crítica unánime",
+  ],
+  // Fotos reales en /public/bestseller (sustituye o añade las que quieras).
+  galeria: [
+    "/bestseller/foto-01.jpg",
+    "/bestseller/foto-02.jpg",
+    "/bestseller/foto-03.jpg",
+    "/bestseller/foto-04.jpg",
+    "/bestseller/foto-05.jpg",
+    "/bestseller/foto-06.jpg",
+    "/bestseller/foto-07.jpg",
+    "/bestseller/foto-08.jpg",
+    "/bestseller/foto-09.jpg",
+    "/bestseller/foto-10.jpg",
+    "/bestseller/foto-11.jpg",
+    "/bestseller/foto-12.jpg",
+    "/bestseller/foto-13.jpg",
+  ],
+  // Pon los IDs reales de YouTube cuando los tengáis (hasta entonces,
+  // se muestran marcadores de vídeo con la estética de marca).
+  videos: [
+    { youtubeId: "PLACEHOLDER_BS_TRAILER", titulo: "Tráiler oficial" },
+    { youtubeId: "PLACEHOLDER_BS_MONTAJE", titulo: "Making of · montaje" },
+  ],
+  proyectoSlug: "la-funcion-que-sale-mal",
+};
 
 /* ------------------------------------------------------------------ */
 /*  GIRA — FUNCIONES                                                   */
@@ -425,6 +493,32 @@ export const textoProductora = {
   cuerpo:
     "PLACEHOLDER. Mister Chaise Longue es una productora española de teatro y audiovisual nacida de la convicción de que la cultura puede ser rigurosa y divertida a la vez. Producimos espectáculos de teatro que giran por toda España, documentales con mirada propia y un podcast semanal que ya es una cita fija. Nos gusta el humor, el oficio bien hecho y la tumbona: trabajar mucho para que luego parezca que no cuesta nada.",
 };
+
+/* Galería "Entre bastidores" de la página de Equipo (fotos reales).
+   Añade o quita rutas de /public/equipo según quieras. */
+export const equipoGaleria: string[] = [
+  "/equipo/equipo-01.jpg",
+  "/equipo/equipo-02.jpg",
+  "/equipo/equipo-03.jpg",
+  "/equipo/equipo-04.jpg",
+  "/equipo/equipo-05.jpg",
+  "/equipo/equipo-06.jpg",
+  "/equipo/equipo-07.jpg",
+  "/equipo/equipo-08.jpg",
+  "/equipo/equipo-09.jpg",
+  "/equipo/equipo-10.jpg",
+  "/equipo/equipo-11.jpg",
+  "/equipo/equipo-12.jpg",
+  "/equipo/equipo-13.jpg",
+  "/equipo/equipo-14.jpg",
+  "/equipo/equipo-15.jpg",
+  "/equipo/equipo-16.jpg",
+  "/equipo/equipo-17.jpg",
+  "/equipo/equipo-18.jpg",
+  "/equipo/equipo-19.jpg",
+  "/equipo/equipo-20.jpg",
+  "/equipo/equipo-21.jpg",
+];
 
 export const equipo: MiembroEquipo[] = [
   {

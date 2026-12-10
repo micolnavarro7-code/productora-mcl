@@ -25,7 +25,7 @@ export function SectionTitle({
   return (
     <div className={className}>
       {kicker && (
-        <p className="mb-2 text-sm font-semibold uppercase tracking-[0.25em] text-rojo">
+        <p className="kicker-rojo mb-2 text-sm font-semibold uppercase tracking-[0.25em]">
           {kicker}
         </p>
       )}

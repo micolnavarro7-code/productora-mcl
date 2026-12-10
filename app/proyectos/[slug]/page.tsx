@@ -168,7 +168,9 @@ export default async function ProyectoPage({
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {p.galeria.map((g, i) => (
               <Reveal key={i} delay={i * 60}>
-                <Poster title={g} ratio="16/9" className="rounded-lg" />
+                {/* Si `g` es una ruta (/galeria/foto.jpg) muestra la foto real;
+                    si es una etiqueta de texto, un placeholder de marca. */}
+                <Poster src={g} title={g} ratio="16/9" className="rounded-lg" />
               </Reveal>
             ))}
           </div>

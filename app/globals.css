@@ -74,6 +74,24 @@ body {
   background: var(--color-mostaza);
   color: #000;
 }
+/* Contraste: el mostaza de marca (#DF990F) es ilegible como TEXTO sobre
+   blanco (~2.4:1). Dentro de bandas claras, cualquier texto en mostaza
+   (titulares, roles, números de fecha…) pasa a un ámbar oscuro legible
+   (~4.8:1, AA). Los fondos mostaza (botones, etiquetas) NO cambian: siguen
+   brillantes con texto negro, que tiene contraste de sobra. */
+.band-light .text-mostaza {
+  color: #9a6800;
+}
+
+/* Kicker rojo: el rojo de marca (#C6271A) sobre negro queda justo (~3.7:1).
+   Usamos la variante brillante sobre fondo oscuro (~4.9:1, AA) y volvemos al
+   rojo de marca sobre bandas claras, donde ya contrasta bien (~5.7:1). */
+.kicker-rojo {
+  color: var(--color-rojo-bright);
+}
+.band-light .kicker-rojo {
+  color: var(--color-rojo);
+}
 
 /* ---- Utilidades tipográficas ---- */
 .font-display {

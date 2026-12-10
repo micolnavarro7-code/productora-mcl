@@ -4,6 +4,7 @@ import Reveal from "@/components/Reveal";
 import Poster from "@/components/Poster";
 import ProjectCard from "@/components/ProjectCard";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
+import BestsellerSection from "@/components/BestsellerSection";
 import {
   proyectos,
   funciones,
@@ -69,6 +70,9 @@ export default function Home() {
         </div>
         <Claqueta />
       </section>
+
+      {/* ---------- BESTSELLER — OBRA DESTACADA ---------- */}
+      <BestsellerSection />
 
       {/* ---------- AHORA EN GIRA ---------- */}
       <Section tone="light">

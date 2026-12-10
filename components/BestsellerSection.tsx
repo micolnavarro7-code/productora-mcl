@@ -1,0 +1,113 @@
+import { Button, Claqueta, Tag } from "@/components/ui";
+import Reveal from "@/components/Reveal";
+import Gallery from "@/components/Gallery";
+import YouTubeEmbed from "@/components/YouTubeEmbed";
+import { bestseller } from "@/data/content";
+
+/**
+ * Sección destacada "bestseller": la obra estrella de la compañía.
+ * Título + descripción + datos de apoyo, galería de fotos (con lightbox)
+ * y vídeos. El contenido se edita en `bestseller` (data/content.ts).
+ */
+export default function BestsellerSection() {
+  const b = bestseller;
+  const parrafos = b.descripcion.split("\n\n");
+
+  return (
+    <section className="relative overflow-hidden border-y border-mostaza/30 bg-humo">
+      {/* Resplandor mostaza sutil de fondo */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[120%] -translate-x-1/2 rounded-full opacity-20 blur-3xl"
+        style={{ background: "radial-gradient(closest-side,#DF990F,transparent)" }}
+      />
+      <div className="wrap relative py-16 sm:py-24">
+        {/* Cabecera */}
+        <div className="grid items-end gap-6 lg:grid-cols-[1fr_auto]">
+          <Reveal>
+            <div className="mb-4 flex flex-wrap items-center gap-3">
+              <Tag tone="mostaza">★ Bestseller</Tag>
+              <span className="kicker-rojo text-sm font-semibold uppercase tracking-[0.25em]">
+                {b.kicker}
+              </span>
+            </div>
+            <h2 className="font-display text-5xl leading-[0.9] text-blanco sm:text-6xl md:text-7xl">
+              {b.titulo}
+            </h2>
+            <p className="mt-3 text-sm uppercase tracking-widest text-mostaza">
+              {b.genero}
+            </p>
+          </Reveal>
+
+          {b.proyectoSlug && (
+            <Reveal delay={100}>
+              <Button href={`/proyectos/${b.proyectoSlug}`} variant="mostaza">
+                Ver la obra
+              </Button>
+            </Reveal>
+          )}
+        </div>
+
+        {/* Descripción + logros */}
+        <div className="mt-8 grid gap-8 lg:grid-cols-[2fr_1fr] lg:gap-12">
+          <Reveal>
+            <div className="space-y-4 text-lg leading-relaxed text-gris">
+              {parrafos.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
+          </Reveal>
+
+          {b.logros && b.logros.length > 0 && (
+            <Reveal delay={120}>
+              <ul className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+                {b.logros.map((l) => (
+                  <li
+                    key={l}
+                    className="rounded-xl border border-borde bg-ceniza px-5 py-4 font-display text-2xl leading-none text-mostaza"
+                  >
+                    {l}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
+        </div>
+
+        {/* Galería de fotos */}
+        {b.galeria.length > 0 && (
+          <div className="mt-12">
+            <Reveal>
+              <h3 className="mb-6 font-display text-3xl text-blanco">
+                Galería
+              </h3>
+            </Reveal>
+            <Reveal delay={80}>
+              <Gallery fotos={b.galeria} titulo={b.titulo} />
+            </Reveal>
+          </div>
+        )}
+
+        {/* Vídeos */}
+        {b.videos.length > 0 && (
+          <div className="mt-14">
+            <Reveal>
+              <h3 className="mb-6 font-display text-3xl text-blanco">Vídeos</h3>
+            </Reveal>
+            <div className="grid gap-5 md:grid-cols-2">
+              {b.videos.map((v, i) => (
+                <Reveal key={v.youtubeId + i} delay={i * 90}>
+                  <YouTubeEmbed id={v.youtubeId} title={v.titulo} />
+                  <p className="mt-3 text-sm font-semibold uppercase tracking-wide text-gris">
+                    {v.titulo}
+                  </p>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+      <Claqueta />
+    </section>
+  );
+}
