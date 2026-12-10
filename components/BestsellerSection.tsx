@@ -26,7 +26,7 @@ export default function BestsellerSection() {
         <div className="grid items-end gap-6 lg:grid-cols-[1fr_auto]">
           <Reveal>
             <div className="mb-4 flex flex-wrap items-center gap-3">
-              <Tag tone="mostaza">★ Bestseller</Tag>
+              <Tag tone="mostaza">★ Obra destacada</Tag>
               <span className="kicker-rojo text-sm font-semibold uppercase tracking-[0.25em]">
                 {b.kicker}
               </span>

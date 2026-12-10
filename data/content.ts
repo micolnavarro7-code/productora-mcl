@@ -253,10 +253,10 @@ export const proyectos: Proyecto[] = [
 /* ------------------------------------------------------------------ */
 export const bestseller: Bestseller = {
   kicker: "La obra del año",
-  titulo: "El Diván de los Lunes",
-  genero: "Comedia · 90 min · Nacho Guerreros",
+  titulo: "Bestseller",
+  genero: "Teatro", // PLACEHOLDER — p.ej. "Comedia · 90 min"
   descripcion:
-    "PLACEHOLDER — sustituir por el texto real. Nuestro mayor éxito de taquilla: una comedia que ha llenado teatros por toda España temporada tras temporada. Una historia tierna y gamberra sobre el miedo a cambiar que ha conquistado a público y crítica.\n\nAquí van unas líneas más sobre por qué es la obra más vista de la compañía: números de gira, premios, o lo que queráis destacar.",
+    "PLACEHOLDER — sustituir por el texto real. Nuestro mayor éxito de taquilla: ha llenado teatros por toda España temporada tras temporada y ha conquistado a público y crítica.\n\nAquí van unas líneas más sobre por qué es la obra más vista de la compañía: números de gira, premios, o lo que queráis destacar.",
   logros: [
     "+200 funciones",
     "Gira por toda España",
@@ -284,7 +284,9 @@ export const bestseller: Bestseller = {
     { youtubeId: "PLACEHOLDER_BS_TRAILER", titulo: "Tráiler oficial" },
     { youtubeId: "PLACEHOLDER_BS_MONTAJE", titulo: "Making of · montaje" },
   ],
-  proyectoSlug: "la-funcion-que-sale-mal",
+  // Cuando "La Obra" tenga su propia ficha en `proyectos`, pon aquí su slug
+  // para que aparezca el botón "Ver la obra".
+  // proyectoSlug: "la-obra",
 };
 
 /* ------------------------------------------------------------------ */
