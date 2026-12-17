@@ -47,20 +47,20 @@ export default function Home() {
         </div>
 
         {/* Texto en la parte baja, centrado, para no tapar las caras */}
-        <div className="wrap relative z-10 flex min-h-[88vh] flex-col items-center justify-end pb-20 pt-16 text-center md:min-h-[92vh]">
+        <div className="wrap relative z-10 flex min-h-[88vh] flex-col items-center justify-end pb-12 pt-16 text-center md:min-h-[92vh]">
           <Reveal className="flex flex-col items-center">
-            <Tag tone="rojo" className="mb-5">
+            <Tag tone="rojo" className="mb-4">
               Ahora en gira · {produccionHero.titulo}
             </Tag>
-            <h1 className="max-w-4xl font-display text-6xl leading-[0.9] text-blanco sm:text-7xl md:text-8xl">
+            <h1 className="max-w-3xl font-display text-4xl leading-[0.95] text-blanco sm:text-5xl md:text-6xl">
               Teatro, cine y una{" "}
               <span className="brush text-mostaza">tumbona</span> para contarlo
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-gris">
+            <p className="mt-5 max-w-xl text-base text-gris sm:text-lg">
               Productora española de teatro y audiovisual. Espectáculos en gira,
               documentales y un podcast semanal presentado por Nacho Guerreros.
             </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <div className="mt-7 flex flex-wrap justify-center gap-4">
               <Button href="/gira" variant="mostaza">
                 Ver fechas
               </Button>
@@ -232,7 +232,6 @@ export default function Home() {
               <span
                 key={c}
                 className="font-display text-xl text-neutral-500 transition-colors hover:text-blanco"
-                title="Logo placeholder"
               >
                 {c}
               </span>

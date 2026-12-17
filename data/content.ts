@@ -514,7 +514,7 @@ export const podcastInfo = {
   // Foto conjunta de Nacho Guerreros y Pedro Palacios para la portada.
   fotoPortada: "/podcast/portada.png",
   bioPresentador:
-    "PLACEHOLDER. Actor conocido por el gran público, Nacho Guerreros conduce cada semana una conversación larga y sin prisas con invitados del cine, el teatro, el deporte, la filosofía y la actualidad. Entrevistas de las que no quieres que terminen.",
+    "Actor conocido por el gran público, Nacho Guerreros conduce cada semana una conversación larga y sin prisas con invitados del cine, el teatro, el deporte, la filosofía y la actualidad. Entrevistas de las que no quieres que terminen.",
   descripcion:
     "Cada semana, una charla honesta sobre cine, teatro, deporte, filosofía y actualidad. Nuevos episodios todos los jueves en YouTube.",
   youtubeCanal: "https://youtube.com/@MisterChaiseLongue",
@@ -531,9 +531,9 @@ export const episodios: Episodio[] = [
     id: "ep12",
     numero: 12,
     titulo: "El deporte como teatro de masas",
-    invitado: "Invitado/a Placeholder — periodista deportivo",
+    invitado: "Invitado por confirmar",
     descripcion:
-      "PLACEHOLDER. Hablamos de épica, de vestuarios y de por qué un estadio se parece tanto a un patio de butacas.",
+      "Hablamos de épica, de vestuarios y de por qué un estadio se parece tanto a un patio de butacas.",
     youtubeId: "PLACEHOLDER_EP12",
     fecha: "2026-12-04",
     duracion: "1:18:22",
@@ -543,9 +543,9 @@ export const episodios: Episodio[] = [
     id: "ep11",
     numero: 11,
     titulo: "Hacer reír es un asunto muy serio",
-    invitado: "Invitado/a Placeholder — dramaturgo/a",
+    invitado: "Invitado por confirmar",
     descripcion:
-      "PLACEHOLDER. Una conversación sobre comedia, tiempos y el valor político de la risa.",
+      "Una conversación sobre comedia, tiempos y el valor político de la risa.",
     youtubeId: "PLACEHOLDER_EP11",
     fecha: "2026-11-27",
     duracion: "1:05:10",
@@ -555,9 +555,9 @@ export const episodios: Episodio[] = [
     id: "ep10",
     numero: 10,
     titulo: "El cine que nos hizo como somos",
-    invitado: "Invitado/a Placeholder — cineasta",
+    invitado: "Invitado por confirmar",
     descripcion:
-      "PLACEHOLDER. Memoria, cinefilia y las películas que nos cambiaron sin avisar.",
+      "Memoria, cinefilia y las películas que nos cambiaron sin avisar.",
     youtubeId: "PLACEHOLDER_EP10",
     fecha: "2026-11-20",
     duracion: "1:24:48",
@@ -567,9 +567,9 @@ export const episodios: Episodio[] = [
     id: "ep09",
     numero: 9,
     titulo: "Filosofía para sobrevivir al lunes",
-    invitado: "Invitado/a Placeholder — filósofo/a",
+    invitado: "Invitado por confirmar",
     descripcion:
-      "PLACEHOLDER. Estoicismo, rutina y pequeñas verdades para empezar la semana.",
+      "Estoicismo, rutina y pequeñas verdades para empezar la semana.",
     youtubeId: "PLACEHOLDER_EP09",
     fecha: "2026-11-13",
     duracion: "0:58:33",
@@ -688,26 +688,7 @@ export interface RecortePrensa {
   fecha: string;
   url?: string;
 }
-export const prensa: RecortePrensa[] = [
-  {
-    medio: "Diario Placeholder",
-    titular: "«Mister Chaise Longue, la productora que mezcla humor y oficio»",
-    fecha: "2026-10-02",
-    url: "#",
-  },
-  {
-    medio: "Revista Escena (placeholder)",
-    titular: "Entrevista: «El teatro de pueblo también es vanguardia»",
-    fecha: "2026-09-15",
-    url: "#",
-  },
-  {
-    medio: "Radio Placeholder",
-    titular: "Nacho Guerreros presenta la nueva temporada del podcast",
-    fecha: "2026-09-01",
-    url: "#",
-  },
-];
+export const prensa: RecortePrensa[] = [];
 
 /* ------------------------------------------------------------------ */
 /*  Helpers                                                            */

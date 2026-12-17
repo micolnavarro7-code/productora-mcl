@@ -40,7 +40,7 @@ export default function YouTubeEmbed({
           <PlayIcon />
           <p className="font-display text-xl text-blanco">{title}</p>
           <p className="text-xs uppercase tracking-[0.3em] text-neutral-500">
-            Vídeo de YouTube · placeholder
+            Vídeo · próximamente
           </p>
         </div>
       </div>

@@ -35,15 +35,15 @@ export default function TourMarquee({ funciones }: { funciones: Funcion[] }) {
           const detalle = [f.sala, f.hora].filter(Boolean).join(" · ");
           return (
             <li key={i} className="w-72 shrink-0">
-              <div className="flex h-full flex-col rounded-xl bg-rojo p-6 text-blanco shadow-lg transition-transform duration-200 hover:-translate-y-1">
+              <div className="flex h-full flex-col rounded-xl border border-borde bg-black p-6 text-blanco shadow-lg transition-colors duration-200 hover:border-mostaza">
                 {/* Fecha grande */}
                 <div className="flex items-baseline gap-3">
-                  <span className="font-display text-6xl leading-none">
+                  <span className="font-display text-6xl leading-none text-mostaza">
                     {fc.dia}
                   </span>
                   <div className="flex flex-col leading-none">
                     <span className="font-display text-2xl">{fc.mes}</span>
-                    <span className="text-xs text-white/70">{fc.anio}</span>
+                    <span className="text-xs text-gris">{fc.anio}</span>
                   </div>
                 </div>
 
@@ -52,11 +52,11 @@ export default function TourMarquee({ funciones }: { funciones: Funcion[] }) {
                   {f.ciudad}
                 </p>
                 {detalle && (
-                  <p className="mt-1 text-sm text-white/80">{detalle}</p>
+                  <p className="mt-1 text-sm text-gris">{detalle}</p>
                 )}
 
                 {/* Obra pequeña abajo */}
-                <p className="mt-auto pt-6 text-xs font-semibold uppercase tracking-[0.25em] text-white/85">
+                <p className="mt-auto pt-6 text-xs font-semibold uppercase tracking-[0.25em] text-gris">
                   {tituloProyecto(f.proyectoSlug)}
                 </p>
               </div>

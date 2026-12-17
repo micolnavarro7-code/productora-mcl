@@ -97,7 +97,7 @@ export default function Poster({
           {title}
         </span>
         <span className="mt-6 text-[0.6rem] uppercase tracking-[0.3em] text-neutral-600">
-          Cartel · placeholder
+          Próximamente
         </span>
       </div>
       {/* borde tipo cartel */}
