@@ -1,9 +1,9 @@
-import Link from "next/link";
-import Image from "next/image";
 import { Button, Claqueta, Section, SectionTitle, Tag } from "@/components/ui";
 import Reveal from "@/components/Reveal";
 import Poster from "@/components/Poster";
 import ProjectCard from "@/components/ProjectCard";
+import DocCard from "@/components/DocCard";
+import TourMarquee from "@/components/TourMarquee";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import BestsellerSection from "@/components/BestsellerSection";
 import {
@@ -13,15 +13,13 @@ import {
   documentales,
   colaboradores,
   textoProductora,
-  tituloProyecto,
 } from "@/data/content";
-import { formatFechaCorta, estadoFuncion, esFutura } from "@/lib/format";
+import { esFutura } from "@/lib/format";
 
-// próximas 3 funciones futuras ordenadas por fecha
-const proximas = [...funciones]
+// próximas funciones futuras ordenadas por fecha (para el carrusel de gira)
+const enGira = [...funciones]
   .filter((f) => esFutura(f.fecha))
-  .sort((a, b) => a.fecha.localeCompare(b.fecha))
-  .slice(0, 3);
+  .sort((a, b) => a.fecha.localeCompare(b.fecha));
 
 const ultimoEpisodio = episodios[0];
 const destacados = proyectos.filter((p) => p.destacado).slice(0, 4);
@@ -33,23 +31,23 @@ export default function Home() {
   return (
     <>
       {/* ---------- HERO ---------- */}
-      <section className="border-b border-borde bg-black">
-        <div className="wrap flex flex-col items-center py-12 md:py-16">
-          {/* Imagen de cabecera COMPLETA, sin recortar (16:9, ancho completo) */}
-          <Reveal className="w-full">
-            <Image
-              src="/cabecera.jpg"
-              alt="Mister Chaise Longue"
-              width={896}
-              height={504}
-              priority
-              sizes="100vw"
-              className="h-auto w-full rounded-xl"
-            />
-          </Reveal>
+      <section className="vignette isolate relative overflow-hidden border-b border-borde">
+        {/* Fondo: foto de cabecera ocupando todo el fondo */}
+        <div className="absolute inset-0 z-0">
+          <Poster
+            src="/cabecera.jpg"
+            title={produccionHero.titulo}
+            ratio="16/9"
+            className="h-full w-full"
+            sizes="100vw"
+          />
+          {/* Degradado oscuro para que el texto se lea bien encima */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/50 to-black/75" />
+        </div>
 
-          {/* Texto */}
-          <Reveal delay={120} className="mt-10 flex flex-col items-center text-center">
+        {/* Texto centrado en el medio */}
+        <div className="wrap relative z-10 flex min-h-[88vh] flex-col items-center justify-center py-16 text-center md:min-h-[92vh]">
+          <Reveal className="flex flex-col items-center">
             <Tag tone="rojo" className="mb-5">
               Ahora en gira · {produccionHero.titulo}
             </Tag>
@@ -79,60 +77,25 @@ export default function Home() {
 
       {/* ---------- AHORA EN GIRA ---------- */}
       <Section tone="light">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <Reveal>
-            <SectionTitle kicker="Agenda" highlight="gira">
-              Ahora en
-            </SectionTitle>
-          </Reveal>
-          <Reveal delay={100}>
-            <Button href="/gira" variant="ghost">
-              Todas las fechas
-            </Button>
+        <Reveal>
+          <SectionTitle kicker="Agenda" highlight="gira">
+            Ahora en
+          </SectionTitle>
+        </Reveal>
+
+        <div className="mt-10">
+          <Reveal delay={80}>
+            <TourMarquee funciones={enGira} />
           </Reveal>
         </div>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {proximas.map((f, i) => {
-            const fc = formatFechaCorta(f.fecha);
-            const est = estadoFuncion[f.estado];
-            return (
-              <Reveal key={f.id} delay={i * 90}>
-                <div className="flex h-full flex-col rounded-xl border border-borde bg-ceniza p-6 transition-colors hover:border-mostaza">
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-display text-5xl text-mostaza">
-                      {fc.dia}
-                    </span>
-                    <span className="font-display text-2xl text-blanco">
-                      {fc.mes}
-                    </span>
-                    <span className="ml-auto text-sm text-gris">
-                      {fc.anio}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 font-display text-2xl leading-none">
-                    {tituloProyecto(f.proyectoSlug)}
-                  </h3>
-                  <p className="mt-1 text-sm text-gris">
-                    {f.ciudad} · {f.sala}
-                    {f.hora ? ` · ${f.hora}` : ""}
-                  </p>
-                  <div className="mt-6 flex items-center justify-between">
-                    <Tag tone={est.tone}>{est.label}</Tag>
-                    {f.estado !== "agotado" && f.entradasUrl && (
-                      <Link
-                        href={f.entradasUrl}
-                        className="text-sm font-semibold uppercase tracking-wide text-mostaza hover:underline"
-                      >
-                        Entradas →
-                      </Link>
-                    )}
-                  </div>
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
+        <Reveal delay={120}>
+          <div className="mt-10 flex justify-center">
+            <Button href="/gira" variant="mostaza">
+              Ver todas las fechas
+            </Button>
+          </div>
+        </Reveal>
       </Section>
 
       <Claqueta />
@@ -201,6 +164,11 @@ export default function Home() {
           {destacados.map((p, i) => (
             <Reveal key={p.slug} delay={i * 80}>
               <ProjectCard proyecto={p} />
+            </Reveal>
+          ))}
+          {documentales.map((d, i) => (
+            <Reveal key={d.slug} delay={(destacados.length + i) * 80}>
+              <DocCard documental={d} />
             </Reveal>
           ))}
         </div>
