@@ -33,13 +33,13 @@ export default function Home() {
     <>
       {/* ---------- HERO ---------- */}
       <section className="vignette relative overflow-hidden border-b border-borde">
-        {/* Fondo: cartel de la producción en gira (sustituir por vídeo real) */}
+        {/* Fondo: foto de cabecera de la web */}
         <div className="absolute inset-0 -z-10">
           <Poster
-            src={produccionHero.cartel}
+            src="/cabecera.jpg"
             title={produccionHero.titulo}
             ratio="16/9"
-            className="h-full w-full opacity-30"
+            className="h-full w-full opacity-45"
             sizes="100vw"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-black/40" />
@@ -168,9 +168,12 @@ export default function Home() {
             </div>
           </Reveal>
           <Reveal delay={120}>
-            <YouTubeEmbed
-              id={ultimoEpisodio.youtubeId}
-              title={`Episodio ${ultimoEpisodio.numero}: ${ultimoEpisodio.titulo}`}
+            <Poster
+              src="/podcast/portada.png"
+              title="MCL Podcast"
+              ratio="1/1"
+              className="rounded-xl"
+              sizes="(max-width: 1024px) 100vw, 50vw"
             />
           </Reveal>
         </div>
