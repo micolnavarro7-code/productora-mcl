@@ -82,7 +82,7 @@ export default function ProyectosPage() {
                         )}
                       </div>
                       <div className="transition-transform duration-500 group-hover:scale-[1.04]">
-                        <Poster src={d.poster} title={d.titulo} ratio="16/9" />
+                        <Poster src={d.poster} title={d.titulo} fit="contain" />
                       </div>
                     </div>
                     <div className="p-5">

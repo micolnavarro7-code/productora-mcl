@@ -172,6 +172,7 @@ export default function Home() {
               src="/podcast/portada.png"
               title="MCL Podcast"
               ratio="1/1"
+              fit="contain"
               className="rounded-xl"
               sizes="(max-width: 1024px) 100vw, 50vw"
             />

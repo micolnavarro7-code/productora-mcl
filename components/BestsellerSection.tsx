@@ -27,6 +27,7 @@ export default function BestsellerSection() {
               src={b.poster}
               title={b.titulo}
               ratio="2/3"
+              fit="contain"
               className="rounded-xl"
               sizes="(max-width: 1024px) 100vw, 40vw"
             />

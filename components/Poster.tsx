@@ -22,6 +22,7 @@ export default function Poster({
   ratio = "2/3",
   className = "",
   sizes = "(max-width: 768px) 100vw, 33vw",
+  fit = "cover",
 }: {
   src?: string;
   title: string;
@@ -29,6 +30,10 @@ export default function Poster({
   ratio?: "2/3" | "16/9" | "1/1";
   className?: string;
   sizes?: string;
+  /** "cover" rellena el marco (puede recortar); "contain" muestra la imagen
+   *  entera sin recortar (añade margen con el fondo). Usar "contain" en
+   *  carteles/pósters: nunca deben recortarse. */
+  fit?: "cover" | "contain";
 }) {
   const ratioClass =
     ratio === "16/9"
@@ -44,13 +49,17 @@ export default function Poster({
   const esRuta = !!src && (src.startsWith("/") || src.startsWith("http"));
   if (esRuta) {
     return (
-      <div className={`relative overflow-hidden ${ratioClass} ${className}`}>
+      <div
+        className={`relative overflow-hidden ${ratioClass} ${className} ${
+          fit === "contain" ? "bg-ceniza" : ""
+        }`}
+      >
         <Image
           src={src}
           alt={title}
           fill
           sizes={sizes}
-          className="object-cover"
+          className={fit === "contain" ? "object-contain" : "object-cover"}
         />
       </div>
     );

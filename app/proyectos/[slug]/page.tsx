@@ -70,6 +70,7 @@ export default async function ProyectoPage({
               src={p.cartel}
               title={p.titulo}
               ratio="2/3"
+              fit="contain"
               className="rounded-xl"
               sizes="(max-width: 768px) 100vw, 40vw"
             />

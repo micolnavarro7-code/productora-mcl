@@ -21,7 +21,7 @@ export default function ProjectCard({ proyecto }: { proyecto: Proyecto }) {
           )}
         </div>
         <div className="transition-transform duration-500 group-hover:scale-[1.04]">
-          <Poster src={proyecto.cartel} title={proyecto.titulo} />
+          <Poster src={proyecto.cartel} title={proyecto.titulo} fit="contain" />
         </div>
       </div>
       <div className="p-5">

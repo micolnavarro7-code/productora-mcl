@@ -42,6 +42,7 @@ export default function PodcastPage() {
               src={podcastInfo.fotoPortada}
               title={podcastInfo.presentador}
               ratio="1/1"
+              fit="contain"
               className="w-full max-w-xs rounded-xl"
               sizes="(max-width: 768px) 80vw, 320px"
             />

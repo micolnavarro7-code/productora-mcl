@@ -53,8 +53,9 @@ export default function DocumentalesPage() {
                       <Poster
                         src={d.poster}
                         title={d.titulo}
-                        ratio="16/9"
-                        className="rounded-xl"
+                        ratio="2/3"
+                        fit="contain"
+                        className="mx-auto max-w-sm rounded-xl"
                         sizes="(max-width: 1024px) 100vw, 50vw"
                       />
                     )}
@@ -157,8 +158,9 @@ export default function DocumentalesPage() {
                     <Poster
                       src={d.poster}
                       title={d.titulo}
-                      ratio="16/9"
-                      className="rounded-xl"
+                      ratio="2/3"
+                      fit="contain"
+                      className="mx-auto max-w-sm rounded-xl"
                       sizes="(max-width: 1024px) 100vw, 50vw"
                     />
                   </Reveal>
