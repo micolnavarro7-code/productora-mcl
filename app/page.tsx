@@ -32,9 +32,9 @@ export default function Home() {
   return (
     <>
       {/* ---------- HERO ---------- */}
-      <section className="vignette relative overflow-hidden border-b border-borde">
+      <section className="vignette isolate relative overflow-hidden border-b border-borde">
         {/* Fondo: foto de cabecera de la web (visible a pantalla completa) */}
-        <div className="absolute inset-0 -z-10">
+        <div className="absolute inset-0 z-0">
           <Poster
             src="/cabecera.jpg"
             title={produccionHero.titulo}
@@ -43,10 +43,10 @@ export default function Home() {
             sizes="100vw"
           />
           {/* Degradado solo para que el texto de abajo se lea bien */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20" />
         </div>
 
-        <div className="wrap flex min-h-[88vh] flex-col justify-end py-16 md:min-h-[92vh]">
+        <div className="wrap relative z-10 flex min-h-[88vh] flex-col justify-end py-16 md:min-h-[92vh]">
           <Reveal>
             <Tag tone="rojo" className="mb-5">
               Ahora en gira · {produccionHero.titulo}
