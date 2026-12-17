@@ -35,18 +35,19 @@ export default function Home() {
         {/* Fondo: foto de cabecera ocupando todo el fondo */}
         <div className="absolute inset-0 z-0">
           <Poster
-            src="/cabecera.jpg"
+            src="/cabecera.png"
             title={produccionHero.titulo}
             ratio="16/9"
             className="h-full w-full"
             sizes="100vw"
           />
-          {/* Degradado oscuro para que el texto se lea bien encima */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/50 to-black/75" />
+          {/* Degradado oscuro: claro arriba (para ver las caras) y oscuro
+              abajo (donde va el texto) */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/15" />
         </div>
 
-        {/* Texto centrado en el medio */}
-        <div className="wrap relative z-10 flex min-h-[88vh] flex-col items-center justify-center py-16 text-center md:min-h-[92vh]">
+        {/* Texto en la parte baja, centrado, para no tapar las caras */}
+        <div className="wrap relative z-10 flex min-h-[88vh] flex-col items-center justify-end pb-20 pt-16 text-center md:min-h-[92vh]">
           <Reveal className="flex flex-col items-center">
             <Tag tone="rojo" className="mb-5">
               Ahora en gira · {produccionHero.titulo}

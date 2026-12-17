@@ -1,7 +1,6 @@
 "use client";
 
-import { Tag } from "@/components/ui";
-import { formatFechaCorta, estadoFuncion } from "@/lib/format";
+import { formatFechaCorta } from "@/lib/format";
 import { tituloProyecto, type Funcion } from "@/data/content";
 
 /**
@@ -33,30 +32,33 @@ export default function TourMarquee({ funciones }: { funciones: Funcion[] }) {
       >
         {tira.map((f, i) => {
           const fc = formatFechaCorta(f.fecha);
-          const est = estadoFuncion[f.estado];
+          const detalle = [f.sala, f.hora].filter(Boolean).join(" · ");
           return (
             <li key={i} className="w-72 shrink-0">
-              <div className="flex h-full flex-col rounded-xl border border-borde bg-ceniza p-6 transition-colors hover:border-mostaza">
+              <div className="flex h-full flex-col rounded-xl bg-rojo p-6 text-blanco shadow-lg transition-transform duration-200 hover:-translate-y-1">
+                {/* Fecha grande */}
                 <div className="flex items-baseline gap-3">
-                  <span className="font-display text-5xl leading-none text-mostaza">
+                  <span className="font-display text-6xl leading-none">
                     {fc.dia}
                   </span>
-                  <span className="font-display text-2xl text-blanco">
-                    {fc.mes}
-                  </span>
-                  <span className="ml-auto text-sm text-gris">{fc.anio}</span>
+                  <div className="flex flex-col leading-none">
+                    <span className="font-display text-2xl">{fc.mes}</span>
+                    <span className="text-xs text-white/70">{fc.anio}</span>
+                  </div>
                 </div>
-                <h3 className="mt-4 font-display text-2xl leading-none text-blanco">
-                  {tituloProyecto(f.proyectoSlug)}
-                </h3>
-                <p className="mt-1 text-sm text-gris">
+
+                {/* Lugar grande */}
+                <p className="mt-5 font-display text-3xl leading-none">
                   {f.ciudad}
-                  {f.sala ? ` · ${f.sala}` : ""}
-                  {f.hora ? ` · ${f.hora}` : ""}
                 </p>
-                <div className="mt-6">
-                  <Tag tone={est.tone}>{est.label}</Tag>
-                </div>
+                {detalle && (
+                  <p className="mt-1 text-sm text-white/80">{detalle}</p>
+                )}
+
+                {/* Obra pequeña abajo */}
+                <p className="mt-auto pt-6 text-xs font-semibold uppercase tracking-[0.25em] text-white/85">
+                  {tituloProyecto(f.proyectoSlug)}
+                </p>
               </div>
             </li>
           );
