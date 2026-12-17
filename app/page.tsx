@@ -35,16 +35,16 @@ export default function Home() {
       {/* ---------- HERO ---------- */}
       <section className="border-b border-borde bg-black">
         <div className="wrap flex flex-col items-center py-12 md:py-16">
-          {/* Imagen de cabecera COMPLETA, sin recortar */}
+          {/* Imagen de cabecera COMPLETA, sin recortar (16:9, ancho completo) */}
           <Reveal className="w-full">
             <Image
               src="/cabecera.jpg"
               alt="Mister Chaise Longue"
-              width={900}
-              height={1600}
+              width={896}
+              height={504}
               priority
-              sizes="(max-width: 768px) 90vw, 480px"
-              className="mx-auto h-auto max-h-[80vh] w-auto max-w-full rounded-xl"
+              sizes="100vw"
+              className="h-auto w-full rounded-xl"
             />
           </Reveal>
 
