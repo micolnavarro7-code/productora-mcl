@@ -89,15 +89,7 @@ export default function Footer() {
           </h3>
           <ul className="space-y-2 text-sm text-gris">
             <li>
-              <a
-                href={`mailto:${site.email}`}
-                className="transition hover:text-blanco"
-              >
-                {site.email}
-              </a>
-            </li>
-            <li>
-              Contratación:{" "}
+              Contratación y distribución:{" "}
               <a
                 href={`mailto:${site.emailContratacion}`}
                 className="transition hover:text-blanco"

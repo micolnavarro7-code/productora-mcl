@@ -39,6 +39,7 @@ export default function PodcastPage() {
         <div className="grid items-center gap-10 md:grid-cols-[auto_1fr]">
           <Reveal>
             <Poster
+              src={podcastInfo.fotoPortada}
               title={podcastInfo.presentador}
               ratio="1/1"
               className="w-full max-w-xs rounded-xl"

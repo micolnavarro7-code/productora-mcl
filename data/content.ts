@@ -1,16 +1,16 @@
 /* ============================================================
    CONTENIDO DEL SITIO — MISTER CHAISE LONGUE
    ------------------------------------------------------------
-   ⚠️  TODO ES CONTENIDO DE EJEMPLO (PLACEHOLDER).
-   Sustituir por el material real que enviará el cliente:
-   carteles, fotos, vídeos, textos, fechas de gira, etc.
-
    👉 Para actualizar la web basta con editar ESTE archivo.
-      - Añadir una función de gira: añade un objeto a `funciones`.
+      - Añadir una fecha de gira: añade un objeto a `funciones`.
       - Añadir un proyecto: añade un objeto a `proyectos`.
+      - Nuevo documental: añade un objeto a `documentales`.
       - Nuevo episodio de podcast: añade un objeto a `episodios`.
+
    Las imágenes se generan con marcadores de color de marca
    (componente <Poster>) hasta que se suban las reales a /public.
+   Para usar una foto real: súbela a /public/... y pon su ruta
+   (p.ej. "/bestseller/foto-01.jpg") en el campo correspondiente.
    ============================================================ */
 
 export type TipoProyecto = "teatro" | "audiovisual";
@@ -74,14 +74,18 @@ export interface Documental {
   dondeVer?: { plataforma: string; url?: string }[];
   festivales?: string[];
   premios?: string[];
+  /** Cartel / foto principal: ruta en /public o etiqueta (placeholder). */
+  poster?: string;
   foto?: string;
+  /** Galería de fotos del rodaje (rutas reales en /public). Se abre al pulsar. */
+  galeria?: string[];
 }
 
 export interface MiembroEquipo {
   nombre: string;
   rol: string;
   bio: string;
-  /** Ruta de la foto en /public (p.ej. "/equipo/ana.jpg").
+  /** Ruta de la foto en /public (p.ej. "/equipo/pedro.jpg").
    *  Si se deja un texto normal o vacío, se muestra un retrato-placeholder. */
   foto?: string;
 }
@@ -119,141 +123,6 @@ export interface Bestseller {
 }
 
 /* ------------------------------------------------------------------ */
-/*  PROYECTOS                                                          */
-/* ------------------------------------------------------------------ */
-export const proyectos: Proyecto[] = [
-  {
-    slug: "la-funcion-que-sale-mal",
-    titulo: "El Diván de los Lunes",
-    tipo: "teatro",
-    anio: 2026,
-    estado: "en-gira",
-    destacado: true,
-    genero: "Comedia · 90 min",
-    sinopsisCorta:
-      "Una comedia afilada sobre terapia, familia y los secretos que guardamos en el sofá de casa.",
-    sinopsis:
-      "PLACEHOLDER. Marcos lleva diez años yendo al mismo psicólogo los lunes. Lo que empezó como una terapia de pareja se ha convertido en el único lugar donde dice la verdad. Cuando su terapeuta anuncia que se jubila, Marcos tendrá que decidir si por fin se levanta del diván o se queda para siempre tumbado. Una comedia tierna y gamberra sobre el miedo a cambiar, con el sello de humor de Mister Chaise Longue.",
-    fichaArtistica: [
-      { rol: "Autoría", nombre: "Nombre Apellido (placeholder)" },
-      { rol: "Dirección", nombre: "Nombre Apellido (placeholder)" },
-      { rol: "Reparto", nombre: "Nacho Guerreros" },
-      { rol: "Reparto", nombre: "Actriz Placeholder" },
-      { rol: "Reparto", nombre: "Actor Placeholder" },
-    ],
-    fichaTecnica: [
-      { rol: "Producción", nombre: "Mister Chaise Longue" },
-      { rol: "Escenografía", nombre: "Estudio Placeholder" },
-      { rol: "Iluminación", nombre: "Nombre Placeholder" },
-      { rol: "Vestuario", nombre: "Nombre Placeholder" },
-      { rol: "Música", nombre: "Nombre Placeholder" },
-    ],
-    galeria: [
-      "Escena 1 — ensayo",
-      "Escena 2 — el diván",
-      "Saludo final",
-      "Detalle escenografía",
-    ],
-    trailerYoutubeId: "PLACEHOLDER_TRAILER",
-    prensa: [
-      {
-        medio: "Diario Placeholder",
-        cita: "«Un texto que hace reír y duele a partes iguales.»",
-      },
-      {
-        medio: "Revista Escena (placeholder)",
-        cita: "«Guerreros está sencillamente inmenso.»",
-      },
-    ],
-    dossierUrl: "/dossiers/el-divan-de-los-lunes.pdf",
-  },
-  {
-    slug: "tumbados-al-sol",
-    titulo: "Tumbados al Sol",
-    tipo: "teatro",
-    anio: 2025,
-    estado: "en-cartel",
-    destacado: true,
-    genero: "Comedia costumbrista · 100 min",
-    sinopsisCorta:
-      "Tres amigos, una tumbona y un verano que lo cambia todo. Comedia veraniega con fondo agridulce.",
-    sinopsis:
-      "PLACEHOLDER. En un chiringuito a punto de cerrar, tres amigos de toda la vida se reúnen un último agosto. Entre risas, cervezas y confesiones, descubrirán que crecer no es dejar de jugar, sino aprender a despedirse. Una comedia luminosa sobre la amistad y el paso del tiempo.",
-    fichaArtistica: [
-      { rol: "Autoría", nombre: "Nombre Apellido (placeholder)" },
-      { rol: "Dirección", nombre: "Nombre Apellido (placeholder)" },
-      { rol: "Reparto", nombre: "Reparto Placeholder (3 intérpretes)" },
-    ],
-    fichaTecnica: [
-      { rol: "Producción", nombre: "Mister Chaise Longue" },
-      { rol: "Escenografía", nombre: "Estudio Placeholder" },
-      { rol: "Iluminación", nombre: "Nombre Placeholder" },
-    ],
-    galeria: ["Cartel", "Escena playa", "Foto de familia"],
-    trailerYoutubeId: "PLACEHOLDER_TRAILER",
-    prensa: [
-      {
-        medio: "Suplemento Cultural (placeholder)",
-        cita: "«Una comedia que sabe a verano y a nostalgia.»",
-      },
-    ],
-    dossierUrl: "/dossiers/tumbados-al-sol.pdf",
-  },
-  {
-    slug: "claqueta-y-telon",
-    titulo: "Claqueta y Telón",
-    tipo: "audiovisual",
-    anio: 2026,
-    estado: "proximamente",
-    destacado: true,
-    genero: "Serie documental · 6 episodios",
-    sinopsisCorta:
-      "Serie que retrata el día a día de una compañía de teatro de gira por la España vaciada.",
-    sinopsis:
-      "PLACEHOLDER. Seis episodios que siguen a una compañía mientras recorre pueblos y teatros de aforo pequeño. Una mirada honesta y divertida al oficio de hacer teatro lejos de los grandes circuitos, grabada durante una temporada completa de gira.",
-    fichaArtistica: [
-      { rol: "Dirección", nombre: "Nombre Apellido (placeholder)" },
-      { rol: "Guion", nombre: "Nombre Apellido (placeholder)" },
-    ],
-    fichaTecnica: [
-      { rol: "Producción", nombre: "Mister Chaise Longue" },
-      { rol: "Dirección de fotografía", nombre: "Nombre Placeholder" },
-      { rol: "Montaje", nombre: "Nombre Placeholder" },
-    ],
-    galeria: ["Rodaje furgoneta", "Backstage", "Entrevista"],
-    trailerYoutubeId: "PLACEHOLDER_TRAILER",
-  },
-  {
-    slug: "cortometraje-sofa",
-    titulo: "Sofá",
-    tipo: "audiovisual",
-    anio: 2024,
-    estado: "finalizado",
-    genero: "Cortometraje · 14 min",
-    sinopsisCorta:
-      "Un hombre decide no levantarse nunca más de su sofá. El mundo tendrá que adaptarse.",
-    sinopsis:
-      "PLACEHOLDER. Fábula absurda y tierna sobre la comodidad como forma de resistencia. Premiado en varios festivales nacionales.",
-    fichaArtistica: [
-      { rol: "Dirección", nombre: "Nombre Apellido (placeholder)" },
-      { rol: "Reparto", nombre: "Reparto Placeholder" },
-    ],
-    fichaTecnica: [
-      { rol: "Producción", nombre: "Mister Chaise Longue" },
-      { rol: "Fotografía", nombre: "Nombre Placeholder" },
-    ],
-    galeria: ["Fotograma 1", "Fotograma 2"],
-    trailerYoutubeId: "PLACEHOLDER_TRAILER",
-    prensa: [
-      {
-        medio: "Festival Placeholder",
-        cita: "«Mejor cortometraje de comedia.»",
-      },
-    ],
-  },
-];
-
-/* ------------------------------------------------------------------ */
 /*  BESTSELLER — OBRA DESTACADA EN PORTADA                             */
 /*  Galería de fotos reales + vídeos. Para cambiar la obra destacada,  */
 /*  edita este objeto: título, descripción, fotos (ya subidas a        */
@@ -286,7 +155,7 @@ export const bestseller: Bestseller = {
     },
   ],
   nota:
-    "En gira por escenarios españoles, con funciones en diciembre de 2026 (Teatro Molina, 11 de diciembre; Huércal-Overa). El texto está publicado en libro por Lastura Ediciones.",
+    "En gira por toda España. Consulta las próximas fechas en la sección de Gira. El texto está publicado en libro por Lastura Ediciones.",
   // Fotos reales en /public/bestseller (sustituye o añade las que quieras).
   galeria: [
     "/bestseller/foto-01.jpg",
@@ -309,91 +178,329 @@ export const bestseller: Bestseller = {
     { youtubeId: "PLACEHOLDER_BS_TRAILER", titulo: "Tráiler oficial" },
     { youtubeId: "PLACEHOLDER_BS_MONTAJE", titulo: "Making of · montaje" },
   ],
-  // Cuando "La Obra" tenga su propia ficha en `proyectos`, pon aquí su slug
-  // para que aparezca el botón "Ver la obra".
-  // proyectoSlug: "la-obra",
+  proyectoSlug: "bestseller",
 };
 
 /* ------------------------------------------------------------------ */
-/*  GIRA — FUNCIONES                                                   */
-/*  (fechas futuras respecto a dic. 2026; ordénalas por fecha)         */
+/*  PROYECTOS                                                          */
+/*  Teatro: Bestseller (en gira) y Aurora (próximo estreno).           */
+/*  Audiovisual: ver `documentales` más abajo (Héctor, Guerreros).     */
+/* ------------------------------------------------------------------ */
+export const proyectos: Proyecto[] = [
+  {
+    slug: "bestseller",
+    titulo: "Bestseller",
+    tipo: "teatro",
+    anio: 2025,
+    estado: "en-gira",
+    destacado: true,
+    cartel: "/bestseller/poster.jpg",
+    genero: "Comedia teatral · con Nacho Guerreros",
+    sinopsisCorta:
+      "La obra que Lorca nunca escribió. Comedia con Nacho Guerreros sobre un escritor, su mujer y una community manager sin escrúpulos.",
+    sinopsis:
+      "Una comedia teatral protagonizada por Nacho Guerreros, escrita por Ozkar Galán y dirigida por Gabriel Olivares.\n\nLa historia sigue a Paco (Nacho Guerreros), un escritor poco visible en redes cuya última novela pasa sin pena ni gloria. Su mujer, Begoña, contrata a María, una community manager sin escrúpulos que intenta viralizarlo a toda costa, convirtiendo su libro en un fenómeno sobre Federico García Lorca que él jamás escribió.",
+    fichaArtistica: [
+      {
+        rol: "Reparto",
+        nombre:
+          "Nacho Guerreros (Paco), Ana Arias (María), Rebeca Sala (Begoña) y Andrea Alvarado (Kiara)",
+      },
+      { rol: "Autoría", nombre: "Ozkar Galán" },
+      { rol: "Dirección", nombre: "Gabriel Olivares" },
+    ],
+    fichaTecnica: [
+      {
+        rol: "Producción",
+        nombre: "Horma Creativa · Mister Chaise Longue · Vania Produccions",
+      },
+    ],
+    galeria: [
+      "/bestseller/foto-01.jpg",
+      "/bestseller/foto-02.jpg",
+      "/bestseller/foto-03.jpg",
+      "/bestseller/foto-04.jpg",
+      "/bestseller/foto-05.jpg",
+      "/bestseller/foto-06.jpg",
+      "/bestseller/foto-07.jpg",
+      "/bestseller/foto-08.jpg",
+      "/bestseller/foto-09.jpg",
+      "/bestseller/foto-10.jpg",
+      "/bestseller/foto-11.jpg",
+      "/bestseller/foto-12.jpg",
+      "/bestseller/foto-13.jpg",
+    ],
+    // Pon el ID de YouTube del tráiler cuando lo tengáis.
+    trailerYoutubeId: "PLACEHOLDER_BS_TRAILER",
+  },
+  {
+    slug: "aurora",
+    titulo: "Aurora",
+    tipo: "teatro",
+    anio: 2027,
+    estado: "proximamente",
+    destacado: true,
+    genero: "Próximo estreno · octubre de 2027",
+    sinopsisCorta:
+      "El nuevo montaje de Mister Chaise Longue. Estreno previsto para octubre de 2027.",
+    sinopsis:
+      "Aurora es el próximo proyecto teatral de Mister Chaise Longue, con estreno previsto para octubre de 2027. Pronto desvelaremos más detalles: reparto, equipo y primeras fechas.",
+    fichaArtistica: [{ rol: "Producción", nombre: "Mister Chaise Longue" }],
+    fichaTecnica: [{ rol: "Producción", nombre: "Mister Chaise Longue" }],
+    galeria: [],
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/*  GIRA — FUNCIONES DE «BESTSELLER»                                   */
+/*  Hoy = diciembre de 2026. Las fechas pasadas se pliegan al final    */
+/*  de /gira automáticamente. Para añadir una función: copia un objeto */
+/*  y cambia fecha, ciudad, sala (teatro) y el enlace de entradas.     */
 /* ------------------------------------------------------------------ */
 export const funciones: Funcion[] = [
+  /* ---- PRÓXIMAS FECHAS (2027) ---- */
   {
-    id: "f1",
-    proyectoSlug: "la-funcion-que-sale-mal",
-    fecha: "2027-01-16",
-    hora: "20:00",
-    ciudad: "Madrid",
-    sala: "Teatro Placeholder",
-    entradasUrl: "#",
-    estado: "venta",
-  },
-  {
-    id: "f2",
-    proyectoSlug: "la-funcion-que-sale-mal",
-    fecha: "2027-01-24",
-    hora: "19:00",
-    ciudad: "Valencia",
-    sala: "Sala Placeholder",
-    entradasUrl: "#",
-    estado: "ultimas",
-  },
-  {
-    id: "f3",
-    proyectoSlug: "tumbados-al-sol",
-    fecha: "2027-02-07",
-    hora: "20:30",
-    ciudad: "Sevilla",
-    sala: "Teatro Placeholder",
-    entradasUrl: "#",
-    estado: "venta",
-  },
-  {
-    id: "f4",
-    proyectoSlug: "la-funcion-que-sale-mal",
-    fecha: "2027-02-14",
-    hora: "19:00",
-    ciudad: "Bilbao",
-    sala: "Teatro Placeholder",
-    entradasUrl: "#",
-    estado: "agotado",
-  },
-  {
-    id: "f5",
-    proyectoSlug: "tumbados-al-sol",
-    fecha: "2027-03-01",
-    hora: "20:00",
-    ciudad: "Zaragoza",
-    sala: "Sala Placeholder",
-    entradasUrl: "#",
-    estado: "venta",
-  },
-  {
-    id: "f6",
-    proyectoSlug: "la-funcion-que-sale-mal",
-    fecha: "2027-03-15",
-    hora: "19:30",
+    id: "f-malaga",
+    proyectoSlug: "bestseller",
+    fecha: "2027-01-10",
     ciudad: "Málaga",
-    sala: "Teatro Placeholder",
-    entradasUrl: "#",
+    sala: "",
     estado: "venta",
   },
-  // Histórico (fechas pasadas) — se pliegan al final de /gira
   {
-    id: "h1",
-    proyectoSlug: "tumbados-al-sol",
-    fecha: "2026-11-21",
+    id: "f-tomares",
+    proyectoSlug: "bestseller",
+    fecha: "2027-01-21",
+    ciudad: "Tomares",
+    sala: "Sevilla",
+    estado: "venta",
+  },
+  {
+    id: "f-villamuriel",
+    proyectoSlug: "bestseller",
+    fecha: "2027-01-24",
+    ciudad: "Villamuriel de Cerrato",
+    sala: "Palencia",
+    estado: "venta",
+  },
+  {
+    id: "f-granada-12",
+    proyectoSlug: "bestseller",
+    fecha: "2027-02-12",
     ciudad: "Granada",
-    sala: "Teatro Placeholder",
+    sala: "",
+    estado: "venta",
+  },
+  {
+    id: "f-granada-13",
+    proyectoSlug: "bestseller",
+    fecha: "2027-02-13",
+    ciudad: "Granada",
+    sala: "",
+    estado: "venta",
+  },
+  {
+    id: "f-pulpi",
+    proyectoSlug: "bestseller",
+    fecha: "2027-03-06",
+    ciudad: "Pulpí",
+    sala: "Almería",
+    estado: "venta",
+  },
+  {
+    id: "f-cordoba",
+    proyectoSlug: "bestseller",
+    fecha: "2027-04-07",
+    hora: "Matinal y tarde",
+    ciudad: "Córdoba",
+    sala: "Doble función",
+    estado: "venta",
+  },
+  {
+    id: "f-aspe",
+    proyectoSlug: "bestseller",
+    fecha: "2027-04-17",
+    ciudad: "Aspe",
+    sala: "Alicante",
+    estado: "venta",
+  },
+  {
+    id: "f-roquetas",
+    proyectoSlug: "bestseller",
+    fecha: "2027-05-01",
+    ciudad: "Roquetas de Mar",
+    sala: "Almería",
+    estado: "venta",
+  },
+  {
+    id: "f-peal",
+    proyectoSlug: "bestseller",
+    fecha: "2027-05-14",
+    ciudad: "Peal de Becerro",
+    sala: "Jaén",
+    estado: "venta",
+  },
+  {
+    id: "f-alicante",
+    proyectoSlug: "bestseller",
+    fecha: "2027-06-04",
+    ciudad: "Alicante",
+    sala: "",
+    estado: "venta",
+  },
+
+  /* ---- HISTÓRICO (2026) — se pliega al final de /gira ---- */
+  {
+    id: "h-mostoles",
+    proyectoSlug: "bestseller",
+    fecha: "2026-02-07",
+    ciudad: "Móstoles",
+    sala: "Madrid",
     estado: "agotado",
   },
   {
-    id: "h2",
-    proyectoSlug: "la-funcion-que-sale-mal",
-    fecha: "2026-10-18",
-    ciudad: "Murcia",
-    sala: "Sala Placeholder",
+    id: "h-donosti",
+    proyectoSlug: "bestseller",
+    fecha: "2026-02-13",
+    ciudad: "Donostia / San Sebastián",
+    sala: "Gipuzkoa",
+    estado: "agotado",
+  },
+  {
+    id: "h-ciempozuelos",
+    proyectoSlug: "bestseller",
+    fecha: "2026-05-30",
+    ciudad: "Ciempozuelos",
+    sala: "Madrid",
+    estado: "agotado",
+  },
+  {
+    id: "h-logrono",
+    proyectoSlug: "bestseller",
+    fecha: "2026-06-07",
+    ciudad: "Logroño",
+    sala: "La Rioja",
+    estado: "agotado",
+  },
+  {
+    id: "h-chiclana",
+    proyectoSlug: "bestseller",
+    fecha: "2026-08-19",
+    ciudad: "Chiclana",
+    sala: "Cádiz",
+    estado: "agotado",
+  },
+  {
+    id: "h-calahorra",
+    proyectoSlug: "bestseller",
+    fecha: "2026-08-29",
+    ciudad: "Calahorra",
+    sala: "La Rioja",
+    estado: "agotado",
+  },
+  {
+    // OJO: el mes del Teatro Pavón está por confirmar (temporada del 9 al 27).
+    id: "h-pavon",
+    proyectoSlug: "bestseller",
+    fecha: "2026-09-09",
+    ciudad: "Madrid",
+    sala: "Teatro Pavón · temporada 9–27",
+    estado: "agotado",
+  },
+  {
+    id: "h-pinto",
+    proyectoSlug: "bestseller",
+    fecha: "2026-10-03",
+    ciudad: "Pinto",
+    sala: "Madrid",
+    estado: "agotado",
+  },
+  {
+    id: "h-ubeda",
+    proyectoSlug: "bestseller",
+    fecha: "2026-10-04",
+    ciudad: "Úbeda",
+    sala: "Jaén",
+    estado: "agotado",
+  },
+  {
+    id: "h-vigo",
+    proyectoSlug: "bestseller",
+    fecha: "2026-10-24",
+    ciudad: "Vigo",
+    sala: "Pontevedra",
+    estado: "agotado",
+  },
+  {
+    id: "h-canals",
+    proyectoSlug: "bestseller",
+    fecha: "2026-10-31",
+    ciudad: "Canals",
+    sala: "Valencia",
+    estado: "agotado",
+  },
+  {
+    id: "h-san-fernando",
+    proyectoSlug: "bestseller",
+    fecha: "2026-11-07",
+    ciudad: "San Fernando de Henares",
+    sala: "Madrid",
+    estado: "agotado",
+  },
+  {
+    id: "h-san-martin",
+    proyectoSlug: "bestseller",
+    fecha: "2026-11-08",
+    ciudad: "San Martín de la Vega",
+    sala: "Madrid",
+    estado: "agotado",
+  },
+  {
+    id: "h-guadalajara",
+    proyectoSlug: "bestseller",
+    fecha: "2026-11-14",
+    ciudad: "Guadalajara",
+    sala: "",
+    estado: "agotado",
+  },
+  {
+    id: "h-herencia",
+    proyectoSlug: "bestseller",
+    fecha: "2026-11-28",
+    ciudad: "Herencia",
+    sala: "Ciudad Real",
+    estado: "agotado",
+  },
+  {
+    id: "h-elche",
+    proyectoSlug: "bestseller",
+    fecha: "2026-12-04",
+    ciudad: "Elche",
+    sala: "Alicante",
+    estado: "agotado",
+  },
+  {
+    id: "h-elda",
+    proyectoSlug: "bestseller",
+    fecha: "2026-12-05",
+    ciudad: "Elda",
+    sala: "Alicante",
+    estado: "agotado",
+  },
+  {
+    id: "h-molina",
+    proyectoSlug: "bestseller",
+    fecha: "2026-12-11",
+    ciudad: "Molina de Segura",
+    sala: "Murcia",
+    estado: "agotado",
+  },
+  {
+    id: "h-huercal",
+    proyectoSlug: "bestseller",
+    fecha: "2026-12-12",
+    ciudad: "Huércal-Overa",
+    sala: "Almería",
     estado: "agotado",
   },
 ];
@@ -402,8 +509,10 @@ export const funciones: Funcion[] = [
 /*  PODCAST                                                            */
 /* ------------------------------------------------------------------ */
 export const podcastInfo = {
-  titulo: "El Podcast de Mister Chaise Longue",
+  titulo: "MCL Podcast",
   presentador: "Nacho Guerreros",
+  // Foto conjunta de Nacho Guerreros y Pedro Palacios para la portada.
+  fotoPortada: "/podcast/portada.png",
   bioPresentador:
     "PLACEHOLDER. Actor conocido por el gran público, Nacho Guerreros conduce cada semana una conversación larga y sin prisas con invitados del cine, el teatro, el deporte, la filosofía y la actualidad. Entrevistas de las que no quieres que terminen.",
   descripcion:
@@ -469,46 +578,45 @@ export const episodios: Episodio[] = [
 ];
 
 /* ------------------------------------------------------------------ */
-/*  DOCUMENTALES                                                       */
+/*  DOCUMENTALES (ÁREA AUDIOVISUAL)                                    */
 /* ------------------------------------------------------------------ */
 export const documentales: Documental[] = [
   {
-    slug: "voces-de-camerino",
-    titulo: "Voces de Camerino",
+    slug: "hector",
+    titulo: "Héctor",
     estado: "publicado",
-    anio: 2025,
     sinopsis:
-      "PLACEHOLDER. Un retrato íntimo de lo que ocurre en los minutos previos a salir a escena. Actores y actrices de distintas generaciones comparten sus rituales, sus miedos y la soledad del camerino antes de que se levante el telón.",
-    trailerYoutubeId: "PLACEHOLDER_DOC1",
-    fichaTecnica: [
-      { rol: "Dirección", nombre: "Nombre Apellido (placeholder)" },
-      { rol: "Producción", nombre: "Mister Chaise Longue" },
-      { rol: "Fotografía", nombre: "Nombre Placeholder" },
-      { rol: "Montaje", nombre: "Nombre Placeholder" },
-      { rol: "Duración", nombre: "72 min" },
+      "Documental basado en la historia de Héctor, un joven mallorquín que lucha contra su adicción a las drogas. Un retrato honesto y cercano sobre la caída, la familia y el difícil camino de volver a empezar.",
+    fichaTecnica: [{ rol: "Producción", nombre: "Mister Chaise Longue" }],
+    poster: "/hector/poster.jpg",
+    // Fotos del rodaje (se abren a pantalla completa al pulsar).
+    galeria: [
+      "/hector/foto-01.jpg",
+      "/hector/foto-02.jpg",
+      "/hector/foto-03.jpg",
+      "/hector/foto-04.jpg",
+      "/hector/foto-05.jpg",
+      "/hector/foto-06.jpg",
+      "/hector/foto-07.jpg",
+      "/hector/foto-08.jpg",
+      "/hector/foto-09.jpg",
+      "/hector/foto-10.jpg",
+      "/hector/foto-11.jpg",
+      "/hector/foto-12.jpg",
+      "/hector/foto-13.jpg",
+      "/hector/foto-14.jpg",
     ],
-    dondeVer: [
-      { plataforma: "FlixOlé (placeholder)", url: "#" },
-      { plataforma: "Filmin (placeholder)", url: "#" },
-    ],
-    festivales: [
-      "Festival de Cine Placeholder 2025 — Sección oficial",
-      "Documenta Placeholder 2025",
-    ],
-    premios: ["Premio del Público — Festival Placeholder 2025"],
-    foto: "Rodaje en camerino",
   },
   {
-    slug: "la-ultima-gira",
-    titulo: "La Última Gira",
+    slug: "guerreros",
+    titulo: "Guerreros",
     estado: "proximamente",
     sinopsis:
-      "PLACEHOLDER. Seguimos a una compañía histórica en su gira de despedida tras cuarenta años en los escenarios. Estreno previsto en 2027.",
-    fichaTecnica: [
-      { rol: "Dirección", nombre: "Nombre Apellido (placeholder)" },
-      { rol: "Producción", nombre: "Mister Chaise Longue" },
-    ],
-    foto: "Foto de rodaje — furgoneta de gira",
+      "Documental centrado en la vida y la trayectoria de Nacho Guerreros. Próximo lanzamiento: estamos a la espera del tráiler oficial.",
+    fichaTecnica: [{ rol: "Producción", nombre: "Mister Chaise Longue" }],
+    // Cuando llegue el tráiler, pon aquí su ID de YouTube.
+    trailerYoutubeId: "PLACEHOLDER_GUERREROS_TRAILER",
+    poster: "",
   },
 ];
 
@@ -518,10 +626,11 @@ export const documentales: Documental[] = [
 export const textoProductora = {
   titular: "Hacemos cultura sin tomárnosla demasiado en serio",
   cuerpo:
-    "PLACEHOLDER. Mister Chaise Longue es una productora española de teatro y audiovisual nacida de la convicción de que la cultura puede ser rigurosa y divertida a la vez. Producimos espectáculos de teatro que giran por toda España, documentales con mirada propia y un podcast semanal que ya es una cita fija. Nos gusta el humor, el oficio bien hecho y la tumbona: trabajar mucho para que luego parezca que no cuesta nada.",
+    "Mister Chaise Longue es una productora española de teatro y audiovisual fundada en 2025 por Nacho Guerreros y Pedro Palacios. Producimos espectáculos de teatro que giran por toda España —con Bestseller a la cabeza—, documentales con mirada propia y un podcast semanal. Nos gusta el humor, el oficio bien hecho y la tumbona: trabajar mucho para que luego parezca que no cuesta nada.",
 };
 
 /* Galería "Entre bastidores" de la página de Equipo (fotos reales).
+   Se muestra como carrusel animado (igual que la galería de Bestseller).
    Añade o quita rutas de /public/equipo según quieras. */
 export const equipoGaleria: string[] = [
   "/equipo/equipo-01.jpg",
@@ -549,28 +658,18 @@ export const equipoGaleria: string[] = [
 
 export const equipo: MiembroEquipo[] = [
   {
-    nombre: "Nombre Apellido",
-    rol: "Dirección / Productor ejecutivo",
-    bio: "PLACEHOLDER. Breve biografía del fundador: trayectoria, proyectos destacados y visión de la productora.",
-    foto: "Retrato 1",
+    nombre: "Pedro Palacios",
+    rol: "Productor ejecutivo",
+    // Sube su retrato a /public/equipo/pedro.jpg y pon la ruta aquí.
+    foto: "",
+    bio: "Licenciado por la Escuela Superior de Arte Dramático (ESAD) de Valladolid en dirección de escena, dramaturgia e interpretación. Ha trabajado como director de actores en el Circo de los Horrores, además de como actor en diferentes funciones. Desde 2025 inicia esta aventura de producción en Mister Chaise Longue junto a su socio y amigo Nacho Guerreros.",
   },
   {
     nombre: "Nacho Guerreros",
-    rol: "Presentador del podcast",
-    bio: "PLACEHOLDER. Actor y presentador del podcast de la casa. Breve bio con su trayectoria en teatro y televisión.",
-    foto: "Retrato 2",
-  },
-  {
-    nombre: "Nombre Apellido",
-    rol: "Producción y distribución",
-    bio: "PLACEHOLDER. Responsable de la gira, la contratación y las relaciones con teatros y salas.",
-    foto: "Retrato 3",
-  },
-  {
-    nombre: "Nombre Apellido",
-    rol: "Dirección de comunicación",
-    bio: "PLACEHOLDER. Prensa, redes y relación con medios.",
-    foto: "Retrato 4",
+    rol: "Actor y productor",
+    // Sube su retrato a /public/equipo/nacho.jpg y pon la ruta aquí.
+    foto: "",
+    bio: "Ignacio Guerreros García, conocido como Nacho Guerreros, es un actor español conocido principalmente por sus personajes en las series de televisión Aquí no hay quien viva (José María) y La que se avecina (Coque). Además, lleva más de 10 años produciendo sus propias obras —Juguetes Rotos, Dos Tronos Dos Reinas, Bestseller…—, en las que participa también como protagonista, con una amplia lista de producciones a sus espaldas. Desde 2025 inicia esta aventura de producción en Mister Chaise Longue junto a su socio y amigo Pedro Palacios.",
   },
 ];
 
@@ -578,12 +677,10 @@ export const equipo: MiembroEquipo[] = [
 /*  COLABORADORES / TEATROS                                            */
 /* ------------------------------------------------------------------ */
 export const colaboradores: string[] = [
-  "Teatro Placeholder",
-  "Sala Placeholder",
-  "Festival Placeholder",
-  "Ayto. Placeholder",
-  "Fundación Placeholder",
-  "Distribuidora Placeholder",
+  "Horma Creativa",
+  "Vania Produccions",
+  "Lastura Ediciones",
+  "Teatro Pavón",
 ];
 
 /* ------------------------------------------------------------------ */

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Button, Claqueta, Section, SectionTitle, Tag } from "@/components/ui";
 import Reveal from "@/components/Reveal";
 import Poster from "@/components/Poster";
+import Gallery from "@/components/Gallery";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import { documentales } from "@/data/content";
 import { site } from "@/lib/site";
@@ -40,12 +41,23 @@ export default function DocumentalesPage() {
             <Claqueta />
             <Section tone={i % 2 === 0 ? "dark" : "light"}>
               {d.estado === "publicado" ? (
+                <>
                 <div className="grid items-start gap-10 lg:grid-cols-2">
                   <Reveal className={invertido ? "lg:order-2" : ""}>
-                    <YouTubeEmbed
-                      id={d.trailerYoutubeId ?? ""}
-                      title={`Tráiler — ${d.titulo}`}
-                    />
+                    {d.trailerYoutubeId ? (
+                      <YouTubeEmbed
+                        id={d.trailerYoutubeId}
+                        title={`Tráiler — ${d.titulo}`}
+                      />
+                    ) : (
+                      <Poster
+                        src={d.poster}
+                        title={d.titulo}
+                        ratio="16/9"
+                        className="rounded-xl"
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                      />
+                    )}
                   </Reveal>
                   <Reveal delay={120} className={invertido ? "lg:order-1" : ""}>
                     <Tag tone="mostaza" className="mb-4">
@@ -123,12 +135,28 @@ export default function DocumentalesPage() {
                     )}
                   </Reveal>
                 </div>
+
+                {/* Galería del rodaje (se amplía al pulsar) */}
+                {d.galeria && d.galeria.length > 0 && (
+                  <div className="mt-12">
+                    <Reveal>
+                      <h3 className="mb-6 font-display text-2xl text-mostaza">
+                        Fotos del rodaje
+                      </h3>
+                    </Reveal>
+                    <Reveal delay={80}>
+                      <Gallery fotos={d.galeria} titulo={d.titulo} />
+                    </Reveal>
+                  </div>
+                )}
+                </>
               ) : (
                 /* ---------- PRÓXIMAMENTE ---------- */
                 <div className="grid items-center gap-10 lg:grid-cols-2">
                   <Reveal className={invertido ? "lg:order-2" : ""}>
                     <Poster
-                      title={d.foto ?? "Foto de rodaje"}
+                      src={d.poster}
+                      title={d.titulo}
                       ratio="16/9"
                       className="rounded-xl"
                       sizes="(max-width: 1024px) 100vw, 50vw"

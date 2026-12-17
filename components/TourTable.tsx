@@ -32,7 +32,8 @@ function Fila({ f }: { f: Funcion }) {
           {tituloProyecto(f.proyectoSlug)}
         </p>
         <p className="mt-1 text-sm text-gris md:hidden">
-          {f.ciudad} · {f.sala}
+          {f.ciudad}
+          {f.sala ? ` · ${f.sala}` : ""}
           {f.hora ? ` · ${f.hora}` : ""}
         </p>
       </div>
@@ -55,7 +56,11 @@ function Fila({ f }: { f: Funcion }) {
 
       {/* Entradas */}
       <div className="md:w-32 md:shrink-0 md:text-right">
-        {f.estado !== "agotado" && f.entradasUrl ? (
+        {f.estado === "agotado" ? (
+          <span className="text-sm font-semibold uppercase tracking-wide text-gris">
+            Agotado
+          </span>
+        ) : f.entradasUrl ? (
           <a
             href={f.entradasUrl}
             target={f.entradasUrl.startsWith("http") ? "_blank" : undefined}
@@ -70,7 +75,7 @@ function Fila({ f }: { f: Funcion }) {
           </a>
         ) : (
           <span className="text-sm font-semibold uppercase tracking-wide text-gris">
-            Agotado
+            Próximamente
           </span>
         )}
       </div>
@@ -87,7 +92,8 @@ function FilaPasada({ f }: { f: Funcion }) {
         {tituloProyecto(f.proyectoSlug)}
       </span>
       <span className="text-gris">
-        · {f.ciudad} · {f.sala}
+        · {f.ciudad}
+        {f.sala ? ` · ${f.sala}` : ""}
       </span>
       <span className="ml-auto">
         <Tag tone={est.tone}>{est.label}</Tag>

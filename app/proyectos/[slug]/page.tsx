@@ -4,13 +4,21 @@ import { notFound } from "next/navigation";
 import { Button, Claqueta, Section, Tag } from "@/components/ui";
 import Reveal from "@/components/Reveal";
 import Poster from "@/components/Poster";
+import Gallery from "@/components/Gallery";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import {
   proyectos,
+  funciones,
   getProyecto,
   funcionesDeProyecto,
 } from "@/data/content";
-import { estadoProyecto, formatFecha, estadoFuncion } from "@/lib/format";
+import { estadoProyecto, formatFecha, estadoFuncion, esFutura } from "@/lib/format";
+
+// El cálculo de "fecha futura" usa new Date(): se hace una sola vez en build
+// (fuera del render) para cumplir con Cache Components de Next.
+const idsFuturas = new Set(
+  funciones.filter((f) => esFutura(f.fecha)).map((f) => f.id)
+);
 
 export function generateStaticParams() {
   return proyectos.map((p) => ({ slug: p.slug }));
@@ -43,7 +51,14 @@ export default async function ProyectoPage({
   const p = getProyecto(slug);
   if (!p) notFound();
 
-  const fechas = funcionesDeProyecto(p.slug);
+  const fechas = funcionesDeProyecto(p.slug)
+    .filter((f) => idsFuturas.has(f.id))
+    .sort((a, b) => a.fecha.localeCompare(b.fecha));
+
+  // ¿La galería tiene fotos reales (rutas) o etiquetas placeholder?
+  const galeriaReal =
+    p.galeria.length > 0 &&
+    (p.galeria[0].startsWith("/") || p.galeria[0].startsWith("http"));
 
   return (
     <>
@@ -165,15 +180,21 @@ export default async function ProyectoPage({
           <Reveal>
             <h2 className="mb-6 font-display text-3xl text-mostaza">Galería</h2>
           </Reveal>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {p.galeria.map((g, i) => (
-              <Reveal key={i} delay={i * 60}>
-                {/* Si `g` es una ruta (/galeria/foto.jpg) muestra la foto real;
-                    si es una etiqueta de texto, un placeholder de marca. */}
-                <Poster src={g} title={g} ratio="16/9" className="rounded-lg" />
-              </Reveal>
-            ))}
-          </div>
+          {galeriaReal ? (
+            // Fotos reales: galería con lightbox (ampliar al pulsar).
+            <Reveal>
+              <Gallery fotos={p.galeria} titulo={p.titulo} />
+            </Reveal>
+          ) : (
+            // Etiquetas placeholder (hasta que se suban las fotos reales).
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {p.galeria.map((g, i) => (
+                <Reveal key={i} delay={i * 60}>
+                  <Poster src={g} title={g} ratio="16/9" className="rounded-lg" />
+                </Reveal>
+              ))}
+            </div>
+          )}
         </Section>
       )}
 
@@ -199,7 +220,8 @@ export default async function ProyectoPage({
                       {f.hora ? ` · ${f.hora}` : ""}
                     </p>
                     <p className="text-sm text-gris">
-                      {f.ciudad} · {f.sala}
+                      {f.ciudad}
+                      {f.sala ? ` · ${f.sala}` : ""}
                     </p>
                   </div>
                   <div className="flex items-center gap-4">

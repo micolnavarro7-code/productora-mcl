@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Claqueta, Section, SectionTitle } from "@/components/ui";
 import Reveal from "@/components/Reveal";
 import Poster from "@/components/Poster";
-import Gallery from "@/components/Gallery";
+import PhotoMarquee from "@/components/PhotoMarquee";
 import { equipo, equipoGaleria, textoProductora } from "@/data/content";
 
 export const metadata: Metadata = {
@@ -38,7 +38,7 @@ export default function EquipoPage() {
             El <span className="text-mostaza">equipo</span>
           </h2>
         </Reveal>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2">
           {equipo.map((m, i) => (
             <Reveal key={m.nombre + i} delay={i * 70}>
               <article className="group h-full overflow-hidden rounded-xl border border-borde bg-ceniza transition-colors hover:border-mostaza">
@@ -80,7 +80,10 @@ export default function EquipoPage() {
             </Reveal>
             <div className="mt-10">
               <Reveal delay={80}>
-                <Gallery fotos={equipoGaleria} titulo="Mister Chaise Longue" />
+                <PhotoMarquee
+                  fotos={equipoGaleria}
+                  titulo="Mister Chaise Longue"
+                />
               </Reveal>
             </div>
           </Section>

@@ -9,10 +9,10 @@ export const site = {
   url: "https://www.misterchaiselongue.com",
   description:
     "Productora española de teatro y audiovisual. Espectáculos en gira, documentales y un podcast semanal presentado por Nacho Guerreros.",
-  // Correos (PLACEHOLDER)
-  email: "hola@misterchaiselongue.com",
-  emailContratacion: "contratacion@misterchaiselongue.com",
-  emailPrensa: "prensa@misterchaiselongue.com",
+  // Correo de contacto / contratación y distribución
+  email: "misterchaiselongue@gmail.com",
+  emailContratacion: "misterchaiselongue@gmail.com",
+  emailPrensa: "misterchaiselongue@gmail.com",
   social: {
     instagram: {
       handle: "@mister_chaise_longue",
