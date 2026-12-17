@@ -33,16 +33,17 @@ export default function Home() {
     <>
       {/* ---------- HERO ---------- */}
       <section className="vignette relative overflow-hidden border-b border-borde">
-        {/* Fondo: foto de cabecera de la web */}
+        {/* Fondo: foto de cabecera de la web (visible a pantalla completa) */}
         <div className="absolute inset-0 -z-10">
           <Poster
             src="/cabecera.jpg"
             title={produccionHero.titulo}
             ratio="16/9"
-            className="h-full w-full opacity-45"
+            className="h-full w-full"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-black/40" />
+          {/* Degradado solo para que el texto de abajo se lea bien */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/20" />
         </div>
 
         <div className="wrap flex min-h-[88vh] flex-col justify-end py-16 md:min-h-[92vh]">
@@ -171,7 +172,7 @@ export default function Home() {
             <Poster
               src="/podcast/portada.png"
               title="MCL Podcast"
-              ratio="1/1"
+              ratio="16/9"
               fit="contain"
               className="rounded-xl"
               sizes="(max-width: 1024px) 100vw, 50vw"

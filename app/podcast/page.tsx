@@ -22,43 +22,43 @@ const resto = episodios.slice(1);
 export default function PodcastPage() {
   return (
     <>
-      {/* ---------- CABECERA ---------- */}
+      {/* ---------- CABECERA + PORTADA ---------- */}
       <Section>
-        <Reveal>
-          <SectionTitle as="h1" kicker="Podcast semanal" highlight="Chaise Longue">
-            El podcast de Mister
-          </SectionTitle>
-          <p className="mt-6 max-w-2xl text-lg text-gris">
-            {podcastInfo.descripcion}
-          </p>
-        </Reveal>
+        <div className="grid items-center gap-10 lg:grid-cols-2">
+          <Reveal>
+            <SectionTitle as="h1" kicker="Podcast semanal" highlight="Chaise Longue">
+              El podcast de Mister
+            </SectionTitle>
+            <p className="mt-6 max-w-2xl text-lg text-gris">
+              {podcastInfo.descripcion}
+            </p>
+          </Reveal>
+          <Reveal delay={120}>
+            <Poster
+              src={podcastInfo.fotoPortada}
+              title="MCL Podcast"
+              ratio="16/9"
+              fit="contain"
+              className="rounded-xl"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
+          </Reveal>
+        </div>
       </Section>
 
       {/* ---------- PRESENTADOR ---------- */}
       <Section tone="light">
-        <div className="grid items-center gap-10 md:grid-cols-[auto_1fr]">
-          <Reveal>
-            <Poster
-              src={podcastInfo.fotoPortada}
-              title={podcastInfo.presentador}
-              ratio="1/1"
-              fit="contain"
-              className="w-full max-w-xs rounded-xl"
-              sizes="(max-width: 768px) 80vw, 320px"
-            />
-          </Reveal>
-          <Reveal delay={120}>
-            <p className="text-xs uppercase tracking-[0.3em] text-rojo">
-              Presentador
-            </p>
-            <h2 className="mt-2 font-display text-4xl text-blanco sm:text-5xl">
-              {podcastInfo.presentador}
-            </h2>
-            <p className="mt-4 max-w-xl text-gris">
-              {podcastInfo.bioPresentador}
-            </p>
-          </Reveal>
-        </div>
+        <Reveal>
+          <p className="text-xs uppercase tracking-[0.3em] text-rojo">
+            Presentador
+          </p>
+          <h2 className="mt-2 font-display text-4xl text-blanco sm:text-5xl">
+            {podcastInfo.presentador}
+          </h2>
+          <p className="mt-4 max-w-2xl text-gris">
+            {podcastInfo.bioPresentador}
+          </p>
+        </Reveal>
       </Section>
 
       <Claqueta />
