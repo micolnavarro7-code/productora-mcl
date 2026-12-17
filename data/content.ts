@@ -652,23 +652,19 @@ export const equipoGaleria: string[] = [
   "/equipo/equipo-17.jpg",
   "/equipo/equipo-18.jpg",
   "/equipo/equipo-19.jpg",
-  "/equipo/equipo-20.jpg",
-  "/equipo/equipo-21.jpg",
 ];
 
 export const equipo: MiembroEquipo[] = [
   {
     nombre: "Pedro Palacios",
     rol: "Productor ejecutivo",
-    // Sube su retrato a /public/equipo/pedro.jpg y pon la ruta aquí.
-    foto: "",
+    foto: "/equipo/pedro.png",
     bio: "Licenciado por la Escuela Superior de Arte Dramático (ESAD) de Valladolid en dirección de escena, dramaturgia e interpretación. Ha trabajado como director de actores en el Circo de los Horrores, además de como actor en diferentes funciones. Desde 2025 inicia esta aventura de producción en Mister Chaise Longue junto a su socio y amigo Nacho Guerreros.",
   },
   {
     nombre: "Nacho Guerreros",
     rol: "Actor y productor",
-    // Sube su retrato a /public/equipo/nacho.jpg y pon la ruta aquí.
-    foto: "",
+    foto: "/equipo/nacho.png",
     bio: "Ignacio Guerreros García, conocido como Nacho Guerreros, es un actor español conocido principalmente por sus personajes en las series de televisión Aquí no hay quien viva (José María) y La que se avecina (Coque). Además, lleva más de 10 años produciendo sus propias obras —Juguetes Rotos, Dos Tronos Dos Reinas, Bestseller…—, en las que participa también como protagonista, con una amplia lista de producciones a sus espaldas. Desde 2025 inicia esta aventura de producción en Mister Chaise Longue junto a su socio y amigo Pedro Palacios.",
   },
 ];

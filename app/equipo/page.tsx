@@ -45,8 +45,9 @@ export default function EquipoPage() {
                 <Poster
                   title={m.nombre}
                   src={m.foto}
-                  ratio="1/1"
-                  sizes="(max-width: 640px) 100vw, 33vw"
+                  ratio="16/9"
+                  fit="contain"
+                  sizes="(max-width: 640px) 100vw, 50vw"
                 />
                 <div className="p-5">
                   <h3 className="font-display text-2xl leading-none text-blanco">
