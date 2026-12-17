@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Button, Claqueta, Section, SectionTitle, Tag } from "@/components/ui";
 import Reveal from "@/components/Reveal";
 import Poster from "@/components/Poster";
@@ -32,22 +33,23 @@ export default function Home() {
   return (
     <>
       {/* ---------- HERO ---------- */}
-      <section className="vignette isolate relative overflow-hidden border-b border-borde">
-        {/* Fondo: foto de cabecera de la web (visible a pantalla completa) */}
-        <div className="absolute inset-0 z-0">
-          <Poster
-            src="/cabecera.jpg"
-            title={produccionHero.titulo}
-            ratio="16/9"
-            className="h-full w-full"
-            sizes="100vw"
-          />
-          {/* Degradado solo para que el texto de abajo se lea bien */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20" />
-        </div>
+      <section className="border-b border-borde bg-black">
+        <div className="wrap flex flex-col items-center py-12 md:py-16">
+          {/* Imagen de cabecera COMPLETA, sin recortar */}
+          <Reveal className="w-full">
+            <Image
+              src="/cabecera.jpg"
+              alt="Mister Chaise Longue"
+              width={900}
+              height={1600}
+              priority
+              sizes="(max-width: 768px) 90vw, 480px"
+              className="mx-auto h-auto max-h-[80vh] w-auto max-w-full rounded-xl"
+            />
+          </Reveal>
 
-        <div className="wrap relative z-10 flex min-h-[88vh] flex-col justify-end py-16 md:min-h-[92vh]">
-          <Reveal>
+          {/* Texto */}
+          <Reveal delay={120} className="mt-10 flex flex-col items-center text-center">
             <Tag tone="rojo" className="mb-5">
               Ahora en gira · {produccionHero.titulo}
             </Tag>
@@ -59,7 +61,7 @@ export default function Home() {
               Productora española de teatro y audiovisual. Espectáculos en gira,
               documentales y un podcast semanal presentado por Nacho Guerreros.
             </p>
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Button href="/gira" variant="mostaza">
                 Ver fechas
               </Button>
